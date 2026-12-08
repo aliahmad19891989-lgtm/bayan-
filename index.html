@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#e58aa6"><link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" href="icon-192.png"><title>لبيان، بكل حب</title>
+<meta name="claude:search" content="صفحة حب رومانسية بالعربي بتصميم وردي ناعم: قفل بتاريخ، عدّادات أيام، خط زمني، بطاقات أسماء دلع بأبيات غزل، رسائل، أسباب الحب، وأغنية. تشبه بطاقة إهداء أو رسالة حب رقمية.">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital@0;1&family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff6f1;--card:#fff;--ink:#5e2340;--soft:#a65b7a;--rose:#e58aa6;--blush:#fde3ea;--gold:#c79a5c;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#2a1220;--card:#3a1a2d;--ink:#fde3ea;--soft:#e7a9bf;--rose:#ee8fae;--blush:#4a2038;--gold:#d9b27a}}
+:root[data-theme="dark"]{--bg:#2a1220;--card:#3a1a2d;--ink:#fde3ea;--soft:#e7a9bf;--rose:#ee8fae;--blush:#4a2038;--gold:#d9b27a}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:radial-gradient(circle at 20% 0,var(--blush),transparent 55%),var(--bg);color:var(--ink);font:21px/1.9 Amiri,serif;overflow-x:hidden}
+main{position:relative;z-index:1;max-width:560px;margin:0 auto;padding:0 18px 90px}
+h1,h2,.nm{font-family:"Aref Ruqaa",Amiri,serif;font-weight:700;margin:0}
+h2{font-size:30px;text-align:center;margin:56px 0 18px;color:var(--rose)}
+.hero{text-align:center;padding:70px 0 10px}
+.hero h1{font-size:96px;line-height:1.2;color:var(--rose)}
+.hero p{margin:0;color:var(--soft)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{background:var(--card);border-radius:28px 28px 28px 8px;padding:16px 10px;text-align:center;border:1px solid var(--blush)}
+.tile b{display:block;font:700 40px/1.2 "Aref Ruqaa",serif;color:var(--rose)}
+.tile span{font-size:17px;color:var(--soft)}
+details{background:var(--card);border:1px solid var(--blush);border-radius:22px;margin:0 0 10px;padding:4px 18px}
+summary{cursor:pointer;list-style:none;padding:10px 0;font-family:"Aref Ruqaa",serif;font-size:23px;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+summary::-webkit-details-marker{display:none}
+summary small{font:16px Amiri,serif;color:var(--gold)}
+details p{margin:0 0 12px;color:var(--soft)}
+.nick{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.nick button{font:inherit;color:inherit;background:var(--card);border:1px solid var(--blush);border-radius:30px 30px 8px 30px;padding:18px 12px;cursor:pointer;text-align:center}
+.nick .nm{font-size:30px;color:var(--rose);display:block}
+.nick .back{display:none;margin-top:10px;border-top:1px dashed var(--rose);padding-top:10px}
+.nick button.open{grid-column:1/-1;background:var(--blush)}
+.nick button.open .back{display:block}
+.v{font-style:italic;color:var(--ink);margin:0 0 8px}.m{margin:0;color:var(--soft)}
+button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.btn{font:700 22px "Aref Ruqaa",serif;background:var(--rose);color:#fff;border:0;border-radius:999px;padding:10px 30px;cursor:pointer}
+#rs{list-style:none;padding:0;margin:0 0 16px}
+#rs li{background:var(--card);border-right:4px solid var(--rose);border-radius:14px;padding:6px 14px;margin-bottom:8px;animation:in .5s}
+@keyframes in{from{opacity:0;transform:translateY(10px)}}
+#inf{display:none;text-align:center;font:700 80px/1.2 "Aref Ruqaa",serif;color:var(--rose)}
+#inf small{display:block;font:20px Amiri,serif;color:var(--soft)}
+.fin{text-align:center}.fin .nm{font-size:44px;margin-bottom:16px}
+.fin .row{display:flex;gap:14px;justify-content:center}
+#no{background:var(--blush);color:var(--ink)}
+#yes-msg{display:none;margin-top:18px;color:var(--soft)}
+#gate{position:fixed;inset:0;z-index:20;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;text-align:center}
+#gate h1{font-size:50px;color:var(--rose)}
+#gate input{font:26px Amiri,serif;text-align:center;width:min(280px,100%);padding:8px;border-radius:18px;border:2px solid var(--blush);background:var(--card);color:var(--ink);direction:ltr}
+#err{color:var(--rose);min-height:30px;margin:0}
+#mus{position:fixed;left:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:10;font:18px Amiri,serif;background:var(--card);color:var(--ink);border:1px solid var(--rose);border-radius:999px;padding:6px 16px;cursor:pointer}
+.h{position:fixed;top:-30px;color:var(--rose);opacity:.5;pointer-events:none;animation:fall linear forwards;z-index:0}
+@keyframes fall{to{transform:translateY(110vh) rotate(40deg)}}
+.w{position:fixed;bottom:-60px;font-family:"Aref Ruqaa",serif;color:var(--rose);opacity:.22;pointer-events:none;z-index:0;white-space:nowrap;animation:up linear forwards}
+@keyframes up{0%{transform:translate(0,0) rotate(-6deg)}25%{transform:translate(30px,-28vh) rotate(5deg)}50%{transform:translate(-25px,-58vh) rotate(-5deg)}75%{transform:translate(28px,-86vh) rotate(4deg)}100%{transform:translate(0,-125vh) rotate(-3deg)}}
+@media (prefers-reduced-motion:reduce){.w,.h{display:none}#rs li{animation:none}}
+</style></head><body>
+<div id="gate"><h1>بيان 🌸</h1><p>في شي مخبّى إلك، اكتبي التاريخ اللي قلتلك فيه "بحبك" لأول مرة</p>
+<input id="pw" inputmode="numeric" placeholder="يوم/شهر/سنة" autocomplete="off"><p id="err"></p><button class="btn" id="go">افتحي</button></div>
+<main>
+<section class="hero"><h1>بيان</h1><p>هاد البيت الصغير كله إلك</p></section>
+<h2>إلنا مع بعض</h2><div class="grid" id="cnt"></div>
+<h2>حكايتنا</h2><div id="tl"></div>
+<h2>دلعك عندي</h2><div class="nick" id="nk"></div>
+<h2>افتحيها لما…</h2><div id="lt"></div>
+<h2>ليش بحبك</h2><ul id="rs"></ul><div style="text-align:center"><button class="btn" id="more">سبب كمان 💗</button></div>
+<div id="inf">∞<small>وأسبابي ما بتخلص</small></div>
+<section class="fin"><h2>سؤال أخير</h2><div class="nm">بتحبيني؟</div>
+<div class="row"><button class="btn" id="yes">أكيد</button><button class="btn" id="no">لا</button></div>
+<p id="yes-msg">وأنا بحبك يا بيان، من هلق ولآخر العمر 🤍</p></section>
+</main>
+<button id="mus" aria-label="تشغيل الأغنية">🎵 أحلى رسمة</button>
+<audio id="au" loop src="audio.mp3"></audio>
+<script>
+const $=i=>document.getElementById(i);
+const D=[["2024-10-20","تعارفنا","اليوم اللي بلشت فيه حكايتي معك، وما كنت أعرف إنو هاد أحلى يوم بحياتي."],["2025-07-17","ارتبطنا","اليوم اللي صرتي فيه إلي رسمياً، وصرت أنا إلك."],["2025-11-11","أول بحبك","أول مرة قلتلك بحبك، وكانت أصدق كلمة قلتها بحياتي."],["2026-07-10","فصل الحق","اجتمعنا وحددنا الحق، وصارت الخطوة أقرب لإلنا."],["2026-07-15","الخطبة","صرتي خطيبتي رسمياً قدام الأهل والدنيا كلها."]];
+const fmt=s=>s.split("-").reverse().join(" / ");
+const days=s=>{const[a,b,c]=s.split("-").map(Number);return Math.floor((Date.now()-new Date(a,b-1,c))/864e5)};
+[[0,"يوم من أول ما عرفتك"],[1,"يوم من ارتباطنا"],[2,"يوم من أول بحبك"],[4,"يوم من خطوبتنا"]].forEach(([i,t])=>{$("cnt").insertAdjacentHTML("beforeend",`<div class="tile"><b>${days(D[i][0])}</b><span>${t}</span></div>`)});
+D.forEach(e=>$("tl").insertAdjacentHTML("beforeend",`<details><summary>${e[1]}<small>${fmt(e[0])}</small></summary><p>${e[2]}</p></details>`));
+const N=[["بيوني","إذا ما ذُكرتِ يا بيوني تبسّمتْ — لياليَّ وازدانتْ بذكراكِ أيّامي","يا بيوني، يا أحلى صوت بحكي فيه الحب، وأحلى اسم بيرتاح قلبي لما بنطقه."],["بيونتي","بيونتي يا قمراً أنار سمائي — ما لي سواكِ ولا سواكِ رجائي","بيونتي إلي، طلتك بتنسيني الدنيا وما فيها، ومعك كل شي بيصير أحلى."],["بنبونة","بنبونتي يا حلوةَ الدنيا التي — إن غبتِ عن عيني تضيقُ بيَ الدُّنى","يا بنبونتي الحلوة، يا سكر أيامي، كل ما بشوفك ببتسم من غير ما أحس."],["بينو","بينو إذا ناديتُ باسمكِ خافقي — رقصَ الفؤادُ وزال عنّي ما شكا","بينو، اسم صغير بس بيسع كل حبي إلك. إنتي دلعي وأحلى مدلّلة."],["حلوبي","حلوبي يا سكّرَ العمرِ الذي — ما ذقتُ أحلى منهُ في دنيايَ","حلوبي، يا حلوة الحلوات، يا اللي بتخلي الصعب سهل والتعب راحة."],["بيونة","بيونةُ القلبِ التي من حُسنِها — يخجلُ الوردُ وتسجدُ الأقمارُ","بيونة قلبي، يا ملجئي وأماني، أنا بخير طول ما إنتي بخير."],["بيان","بيانُ يا أحلى بيانٍ قيلَ في — وصفِ الجمالِ وفي هوى الأحبابِ","بيان، اسمك لحاله قصيدة، وإنتي أجمل ما كُتب بحياتي."]];
+N.forEach(n=>{const b=document.createElement("button");b.innerHTML=`<span class="nm">${n[0]}</span><span class="back"><p class="v">${n[1]}</p><p class="m">${n[2]}</p></span>`;b.onclick=()=>b.classList.toggle("open");$("nk").append(b)});
+[["لما تزعلي","إذا زعلتي مني أو من الدنيا، تذكري إني بالآخر دايماً جنبك، وإنو زعلك بوجعني أكتر منك. سامحيني وتعالي لحضني."],["لما تشتاقيلي","أنا كمان مشتاقلك، وكل ما اشتقتيلي تذكري إنو كل يوم بيمر بقربنا من بعض أكتر."],["لما تحتاجي ضحكة","ابتسمي يا بيان، لأنو ضحكتك أحلى شي بالكون، وقلبي بيضحك لما بتضحكي."]].forEach(l=>$("lt").insertAdjacentHTML("beforeend",`<details><summary>💌 ${l[0]}</summary><p>${l[1]}</p></details>`));
+const R="بتحبيني|بتوقفي جنبي|بتسنديني|حنونة علي|بيان|انتي بنوتي|انتي حلوتي|انتي عيوني|انتي اماني|انتي بيونتي|بتسمعيني|بتشوفيني اعظم شي بحياتك|كل دنيتي انتي|مالي غيرك ومكتفي فيكي|انتي ملجئي|انتي رفيقة دربي|بشوف الدنيا فيكي|بتهتمي فيني|بتساويلي اكلاتي|ملكتي الجمال عندي|شايفك ومالي مصدق|بدي اكمل كلشي معك|ما بتقصير ابدااا|ما بتريدي تزعليني|بتخافي علي|بضحي منشاني|بتنقهري علي وعلى تعبي|صادقة بمشاعرك|بدلليني وبتكتبيلي رسائل منشاني|بتفرح بأبسط الاشياء الي بجبلك ياها|بتفرحي بوجودي|بتسالي عني|بتستنيني بكلشي|بتاكلي همي|بدافعي عني|بتهتمي بكل تفاصيلنا|ضحكتك بتطفي تعبي|صوتك راحة لإلي|قلبك طيب|بتحسي فيني من غير ما احكي|معك بنسى كل شي بضايقني|انتي أحلى شي صار معي|بتحوّلي أي مكان لبيت|دعواتك بتحميني|بتصدقيني|بتحملي أيامي الصعبة معي|بتخليني أحسن نسخة مني|حلمي صار حقيقة فيكي|كل يوم بحبك أكتر من اللي قبله".split("|");
+let k=0;$("more").onclick=()=>{$("rs").insertAdjacentHTML("beforeend",`<li>بحبك لانو ${R[k++]}</li>`);if(k>=R.length){$("more").style.display="none";$("inf").style.display="block"}};
+const no=$("no");const run=()=>{no.style.position="fixed";no.style.left=Math.random()*(innerWidth-100)+"px";no.style.top=Math.random()*(innerHeight-60)+"px"};
+no.onmouseover=run;no.ontouchstart=e=>{e.preventDefault();run()};no.onclick=run;
+$("yes").onclick=()=>{$("yes-msg").style.display="block";for(let i=0;i<25;i++)setTimeout(heart,i*80)};
+const au=$("au"),mus=$("mus");
+mus.onclick=()=>{au.paused?au.play().catch(()=>{}):au.pause()};
+au.onplay=()=>mus.style.opacity=1;au.onpause=()=>mus.style.opacity=.6;mus.style.opacity=.6;
+function heart(){const h=document.createElement("span");h.className="h";h.textContent="♥";h.style.left=Math.random()*100+"vw";h.style.fontSize=12+Math.random()*20+"px";h.style.animationDuration=6+Math.random()*6+"s";document.body.append(h);setTimeout(()=>h.remove(),12000)}
+setInterval(heart,1100);
+function word(d){const s=document.createElement("span");s.className="w";s.textContent=N[Math.floor(Math.random()*N.length)][0];s.style.left=Math.random()*85+"vw";s.style.fontSize=22+Math.random()*26+"px";s.style.animationDuration=14+Math.random()*8+"s";s.style.animationDelay=-d+"s";document.body.append(s);setTimeout(()=>s.remove(),22000)}
+for(let i=0;i<7;i++)word(i*2.5);setInterval(()=>word(0),1700);
+const ok=()=>{$("gate").style.display="none";try{localStorage.setItem("bayan","1")}catch(e){}};
+try{if(localStorage.getItem("bayan"))$("gate").style.display="none"}catch(e){}
+const chk=()=>{const s=$("pw").value.replace(/[٠-٩]/g,c=>c.charCodeAt(0)-1632).replace(/\D/g,"");if(s==="20251111"||s==="11112025"){ok();au.play().catch(()=>{})}else $("err").textContent="لا يا بيان، فكري شوي 🤍"};
+$("go").onclick=chk;$("pw").onkeydown=e=>{if(e.key==="Enter")chk()};
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+</script></body></html>
