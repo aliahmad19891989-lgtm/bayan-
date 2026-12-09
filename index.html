@@ -72,6 +72,9 @@ button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid
 <h2>لعبة الذاكرة 🎮</h2><p id="gi" style="text-align:center;margin:0 0 10px;color:var(--soft)">لاقي الأزواج</p><div class="mg" id="mg"></div>
 <h2>ليش بحبك</h2><ul id="rs"></ul><div style="text-align:center"><button class="btn" id="more">سبب كمان 💗</button></div>
 <div id="inf">∞<small>وأسبابي ما بتخلص</small></div>
+<h2>قديش منحب بعض؟</h2>
+<div class="grid"><div class="tile"><b id="me">87967</b><span>قديش بحبك أنا</span></div>
+<div class="tile"><b id="her">0</b><span>قديش بتحبيني إنتي</span><br><button class="btn" id="lv" style="margin-top:10px;font-size:20px;padding:6px 22px">بحبك 💗</button></div></div>
 <section class="fin"><h2>سؤال أخير</h2><div class="nm">بتحبيني؟</div>
 <div class="row"><button class="btn" id="yes">أكيد</button><button class="btn" id="no">لا</button></div>
 <p id="yes-msg">وأنا بحبك يا بيان، من هلق ولآخر العمر 🤍</p></section>
@@ -110,5 +113,8 @@ $("dm").innerHTML=`<span class="nm" style="font-size:26px">${DM[Math.floor((Date
 $("vo").addEventListener("play",()=>au.pause(),true);
 document.addEventListener("pointerdown",e=>{const s=document.createElement("span");s.className="t";s.textContent=Math.random()<.5?"♥":N[Math.floor(Math.random()*N.length)][0];s.style.left=e.clientX+"px";s.style.top=e.clientY+"px";document.body.append(s);setTimeout(()=>s.remove(),1700)});
 (function(){const nm=N.slice(0,6).map(x=>x[0]),g=$("mg"),gi=$("gi");let a=null,lk=false,mv=0,ok=0;[...nm,...nm].sort(()=>Math.random()-.5).forEach(n=>{const b=document.createElement("button");b.textContent="♥";b.onclick=()=>{if(lk||b.classList.contains("f")||b.classList.contains("d"))return;b.classList.add("f");b.textContent=n;if(!a){a=b;return}mv++;if(a.textContent===n){a.className=b.className="d";a=null;ok++;gi.textContent=ok==6?`برافو يا بيان! خلصتيها بـ ${mv} حركة 💗`:`حركات: ${mv}`}else{lk=true;const q=a;a=null;gi.textContent=`حركات: ${mv}`;setTimeout(()=>{q.className=b.className="";q.textContent=b.textContent="♥";lk=false},800)}};g.append(b)})})();
+let LV=0;try{LV=+localStorage.getItem("lv")||0}catch(e){}
+const lvr=()=>{$("her").textContent=LV;$("me").textContent=87967+Math.floor(LV/3)};lvr();
+$("lv").onclick=()=>{LV++;try{localStorage.setItem("lv",LV)}catch(e){}lvr();for(let i=0;i<3;i++)setTimeout(heart,i*90)};
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script></body></html>
