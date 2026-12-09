@@ -53,15 +53,23 @@ button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid
 .w{position:fixed;bottom:-60px;font-family:"Aref Ruqaa",serif;color:var(--rose);opacity:.22;pointer-events:none;z-index:0;white-space:nowrap;animation:up linear forwards}
 @keyframes up{0%{transform:translate(0,0) rotate(-6deg)}25%{transform:translate(30px,-28vh) rotate(5deg)}50%{transform:translate(-25px,-58vh) rotate(-5deg)}75%{transform:translate(28px,-86vh) rotate(4deg)}100%{transform:translate(0,-125vh) rotate(-3deg)}}
 @media (prefers-reduced-motion:reduce){.w,.h{display:none}#rs li{animation:none}}
+.mg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.mg button{font:700 24px "Aref Ruqaa",serif;height:78px;border-radius:20px;border:1px solid var(--blush);background:var(--rose);color:#fff;cursor:pointer}.mg button.f{background:var(--card);color:var(--rose)}.mg button.d{background:var(--blush);color:var(--rose)}
+#vo audio{width:100%;margin:0 0 12px}
+.t{position:fixed;pointer-events:none;z-index:30;font:700 26px "Aref Ruqaa",serif;color:var(--rose);animation:tp 1.6s ease-out forwards;transform:translate(-50%,-50%)}
+@keyframes tp{to{transform:translate(-50%,-190px) scale(1.3);opacity:0}}
+@media (prefers-reduced-motion:reduce){.t{display:none}}
 </style></head><body>
 <div id="gate"><h1>بيان 🌸</h1><p>في شي مخبّى إلك، اكتبي التاريخ اللي قلتلك فيه "بحبك" لأول مرة</p>
 <input id="pw" inputmode="numeric" placeholder="يوم/شهر/سنة" autocomplete="off"><p id="err"></p><button class="btn" id="go">افتحي</button></div>
 <main>
 <section class="hero"><h1>بيان</h1><p>هاد البيت الصغير كله إلك</p></section>
 <h2>إلنا مع بعض</h2><div class="grid" id="cnt"></div>
+<h2>رسالة اليوم 🌅</h2><div class="tile" id="dm" style="padding:22px"></div>
 <h2>حكايتنا</h2><div id="tl"></div>
 <h2>دلعك عندي</h2><div class="nick" id="nk"></div>
+<h2>صوتي إلك 🎙️</h2><div id="vo"></div>
 <h2>افتحيها لما…</h2><div id="lt"></div>
+<h2>لعبة الذاكرة 🎮</h2><p id="gi" style="text-align:center;margin:0 0 10px;color:var(--soft)">لاقي الأزواج</p><div class="mg" id="mg"></div>
 <h2>ليش بحبك</h2><ul id="rs"></ul><div style="text-align:center"><button class="btn" id="more">سبب كمان 💗</button></div>
 <div id="inf">∞<small>وأسبابي ما بتخلص</small></div>
 <section class="fin"><h2>سؤال أخير</h2><div class="nm">بتحبيني؟</div>
@@ -96,5 +104,11 @@ const ok=()=>{$("gate").style.display="none";try{localStorage.setItem("bayan","1
 try{if(localStorage.getItem("bayan"))$("gate").style.display="none"}catch(e){}
 const chk=()=>{const s=$("pw").value.replace(/[٠-٩]/g,c=>c.charCodeAt(0)-1632).replace(/\D/g,"");if(s==="20251111"||s==="11112025"){ok();au.play().catch(()=>{})}else $("err").textContent="لا يا بيان، فكري شوي 🤍"};
 $("go").onclick=chk;$("pw").onkeydown=e=>{if(e.key==="Enter")chk()};
+const DM="صباح الخير يا أحلى بيان، يومك حلو لأنك فيه.|تذكري إني بفكر فيكي أكتر مما بتتخيلي.|أنا محظوظ كتير لأنك إلي.|ابتسمي، لأنو ابتسامتك بتنوّر دنيتي.|كل يوم معك بيزيدني حب.|إنتي أحلى قدر صار معي.|مهما كان يومك صعب، أنا جنبك.|بيونتي، اشتقتلك حتى وإنتي ببالي.|إنتي سبب ضحكتي كل يوم.|قلبي إلك وبس، من أول يوم ولآخر يوم.|أحلى شي بيومي لما بسمع صوتك.|بحبك أكتر من أمس وأقل من بكرا.|بيان، إنتي بيتي وأماني.|خلّي بالك من حالك، لأنك أغلى ما عندي.".split("|");
+$("dm").innerHTML=`<span class="nm" style="font-size:26px">${DM[Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5)%DM.length]}</span>`;
+[["صباح الخير يا بيان","voice1.mp3"],["لما تشتاقيلي","voice2.mp3"],["ليلة سعيدة","voice3.mp3"]].forEach(v=>{const d=document.createElement("details");d.innerHTML=`<summary>🎙️ ${v[0]}</summary>`;const a=document.createElement("audio");a.controls=true;a.preload="none";a.src=v[1];const q=document.createElement("p");q.textContent="التسجيل قريباً 💕";q.hidden=true;a.onerror=()=>{a.hidden=true;q.hidden=false};d.append(a,q);$("vo").append(d)});
+$("vo").addEventListener("play",()=>au.pause(),true);
+document.addEventListener("pointerdown",e=>{const s=document.createElement("span");s.className="t";s.textContent=Math.random()<.5?"♥":N[Math.floor(Math.random()*N.length)][0];s.style.left=e.clientX+"px";s.style.top=e.clientY+"px";document.body.append(s);setTimeout(()=>s.remove(),1700)});
+(function(){const nm=N.slice(0,6).map(x=>x[0]),g=$("mg"),gi=$("gi");let a=null,lk=false,mv=0,ok=0;[...nm,...nm].sort(()=>Math.random()-.5).forEach(n=>{const b=document.createElement("button");b.textContent="♥";b.onclick=()=>{if(lk||b.classList.contains("f")||b.classList.contains("d"))return;b.classList.add("f");b.textContent=n;if(!a){a=b;return}mv++;if(a.textContent===n){a.className=b.className="d";a=null;ok++;gi.textContent=ok==6?`برافو يا بيان! خلصتيها بـ ${mv} حركة 💗`:`حركات: ${mv}`}else{lk=true;const q=a;a=null;gi.textContent=`حركات: ${mv}`;setTimeout(()=>{q.className=b.className="";q.textContent=b.textContent="♥";lk=false},800)}};g.append(b)})})();
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script></body></html>
