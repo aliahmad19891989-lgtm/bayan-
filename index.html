@@ -58,6 +58,8 @@ button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid
 .t{position:fixed;pointer-events:none;z-index:30;font:700 26px "Aref Ruqaa",serif;color:var(--rose);animation:tp 1.6s ease-out forwards;transform:translate(-50%,-50%)}
 @keyframes tp{to{transform:translate(-50%,-190px) scale(1.3);opacity:0}}
 @media (prefers-reduced-motion:reduce){.t{display:none}}
+#qz{position:fixed;inset:0;z-index:25;background:rgba(60,20,40,.55);display:none;align-items:center;justify-content:center;padding:20px}#qz.on{display:flex}#qz .c{background:var(--card);border-radius:28px;padding:22px;max-width:420px;width:100%;text-align:center}
+#qz button.o{display:block;width:100%;margin:8px 0;font:inherit;color:inherit;background:var(--blush);border:1px solid var(--rose);border-radius:18px;padding:8px;cursor:pointer}#qz button.ok{background:#bfe5c8;color:#2a1220}#qz button.no{background:#f5b5c0;color:#2a1220}
 </style></head><body>
 <div id="gate"><h1>بيان 🌸</h1><p>في شي مخبّى إلك، اكتبي التاريخ اللي قلتلك فيه "بحبك" لأول مرة</p>
 <input id="pw" inputmode="numeric" placeholder="يوم/شهر/سنة" autocomplete="off"><p id="err"></p><button class="btn" id="go">افتحي</button></div>
@@ -79,6 +81,7 @@ button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid
 <div class="row"><button class="btn" id="yes">أكيد</button><button class="btn" id="no">لا</button></div>
 <p id="yes-msg">وأنا بحبك يا بيان، من هلق ولآخر العمر 🤍</p></section>
 </main>
+<div id="qz"><div class="c" id="qc"></div></div>
 <button id="mus" aria-label="تشغيل الأغنية">🎵 أحلى رسمة</button>
 <audio id="au" loop src="audio.mp3"></audio>
 <script>
@@ -113,8 +116,12 @@ $("dm").innerHTML=`<span class="nm" style="font-size:26px">${DM[Math.floor((Date
 $("vo").addEventListener("play",()=>au.pause(),true);
 document.addEventListener("pointerdown",e=>{const s=document.createElement("span");s.className="t";s.textContent=Math.random()<.5?"♥":N[Math.floor(Math.random()*N.length)][0];s.style.left=e.clientX+"px";s.style.top=e.clientY+"px";document.body.append(s);setTimeout(()=>s.remove(),1700)});
 (function(){const nm=N.slice(0,6).map(x=>x[0]),g=$("mg"),gi=$("gi");let a=null,lk=false,mv=0,ok=0;[...nm,...nm].sort(()=>Math.random()-.5).forEach(n=>{const b=document.createElement("button");b.textContent="♥";b.onclick=()=>{if(lk||b.classList.contains("f")||b.classList.contains("d"))return;b.classList.add("f");b.textContent=n;if(!a){a=b;return}mv++;if(a.textContent===n){a.className=b.className="d";a=null;ok++;gi.textContent=ok==6?`برافو يا بيان! خلصتيها بـ ${mv} حركة 💗`:`حركات: ${mv}`}else{lk=true;const q=a;a=null;gi.textContent=`حركات: ${mv}`;setTimeout(()=>{q.className=b.className="";q.textContent=b.textContent="♥";lk=false},800)}};g.append(b)})})();
-let LV=0;try{LV=+localStorage.getItem("lv")||0}catch(e){}
-const lvr=()=>{$("her").textContent=LV;$("me").textContent=87967+Math.floor(LV/3)};lvr();
-$("lv").onclick=()=>{LV++;try{localStorage.setItem("lv",LV)}catch(e){}lvr();for(let i=0;i<3;i++)setTimeout(heart,i*90)};
+const Q=[["شو أكلتي المفضلة؟",["شيش برك","مقلوبة","مسخن","ورق عنب"]],["أول مرة تعرفنا كانت؟",["20/10/2024","20/9/2024","10/10/2024","20/10/2023"]],["شو نوع الأفلام اللي بحبها؟",["رعب","كوميدي","رومانسي","أكشن"]],["ارتبطنا بأي تاريخ؟",["17/7/2025","17/6/2025","17/8/2025","7/7/2025"]],["شو شغلي؟",["معجنات","حلويات","مطعم شاورما","محل ملابس"]],["أول مرة قلتلك بحبك كانت؟",["11/11/2025","11/10/2025","1/11/2025","11/12/2025"]],["أكتر شي بحبو فيكي بالشكل؟",["إيديكي","شعرك","عيونك","ضحكتك"]],["الخطبة كانت بأي تاريخ؟",["15/7/2026","15/6/2026","5/7/2026","25/7/2026"]],["أي اسم دلع بحبو أكتر شي؟",["حلوبي","بيوني","بينو","بنبونة"]],["فصل الحق كان؟",["10/7/2026","10/6/2026","20/7/2026","1/7/2026"]],["أي نوع مكياج بحبو عليكي؟",["الخفيف","الثقيل","بدون مكياج","الملوّن كتير"]],["شو أغنيتنا؟",["أحلى رسمة","يا غايب","ليلة حب","أجمل حكاية"]],["شو أكتر شي بحبو فيكي لما بيصير أي شي؟",["ردة فعلك","صمتك","سرعتك","عنادك"]],["أي اسم من هدول مش من دلعك عندي؟",["سكرتي","بيوني","بنبونة","حلوبي"]],["شو أكتر شي بكرهو؟",["إنك تبكي","الزحمة","الصبح بدري","الصحن الفاضي"]],["شو أول سبب من أسباب بحبك؟",["بتحبيني","بتضحكي","بتغيبي عني","بتغني"]],["شو معنى فصل الحق؟",["نحدد مهر البنت قبل الخطبة","حفلة الخطوبة","عقد الزواج","الزيارة الأولى"]]];
+const ld=k=>{try{return +localStorage.getItem(k)||0}catch(e){return 0}},sv=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+let LV=ld("lv"),BN=ld("bn"),ST=ld("st"),QI=ld("qi");
+const lvr=()=>{$("her").textContent=LV+BN;$("me").textContent=87967+Math.floor(LV/3)};lvr();
+function ask(){const q=Q[QI%Q.length],c=$("qc");c.innerHTML="";const t=document.createElement("p");t.textContent=q[0];t.style.fontWeight=700;c.append(t);const f=document.createElement("p");f.style.minHeight="30px";
+[...q[1]].sort(()=>Math.random()-.5).forEach(o=>{const b=document.createElement("button");b.className="o";b.textContent=o;b.onclick=()=>{if(c.dataset.d)return;c.dataset.d=1;const r=o===q[1][0];b.classList.add(r?"ok":"no");if(r){BN+=1000;ST++;f.textContent="صح! +1000 💗";if(ST>=10){BN+=10000;ST=0;f.textContent="10 صح ورا بعض! +10000 🎉"}for(let i=0;i<15;i++)setTimeout(heart,i*70)}else{ST=0;f.textContent="الجواب: "+q[1][0]}QI++;sv("bn",BN);sv("st",ST);sv("qi",QI);lvr();const n=document.createElement("button");n.className="btn";n.textContent="كمّلي";n.onclick=()=>$("qz").classList.remove("on");c.append(n)};c.append(b)});c.append(f);delete c.dataset.d;$("qz").classList.add("on")}
+$("lv").onclick=()=>{LV++;sv("lv",LV);lvr();for(let i=0;i<3;i++)setTimeout(heart,i*90);if(LV%100===0)setTimeout(ask,600)};
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script></body></html>
