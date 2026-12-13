@@ -60,12 +60,13 @@ button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid
 @media (prefers-reduced-motion:reduce){.t{display:none}}
 #qz{position:fixed;inset:0;z-index:25;background:rgba(60,20,40,.55);display:none;align-items:center;justify-content:center;padding:20px}#qz.on{display:flex}#qz .c{background:var(--card);border-radius:28px;padding:22px;max-width:420px;width:100%;text-align:center}
 #qz button.o{display:block;width:100%;margin:8px 0;font:inherit;color:inherit;background:var(--blush);border:1px solid var(--rose);border-radius:18px;padding:8px;cursor:pointer}#qz button.ok{background:#bfe5c8;color:#2a1220}#qz button.no{background:#f5b5c0;color:#2a1220}
+.tile{transition:transform .4s,box-shadow .4s,background .4s}.tile.lt{transform:scale(1.07);background:var(--blush);box-shadow:0 0 0 3px var(--rose),0 8px 24px rgba(229,138,166,.45)}
 </style></head><body>
-<div id="gate"><h1>بيان 🌸</h1><p>في شي مخبّى إلك، اكتبي التاريخ اللي قلتلك فيه "بحبك" لأول مرة</p>
+<div id="gate"><h1>بيان 🌸</h1><p id="gq"></p>
 <input id="pw" inputmode="numeric" placeholder="يوم/شهر/سنة" autocomplete="off"><p id="err"></p><button class="btn" id="go">افتحي</button></div>
 <main>
 <section class="hero"><h1>بيان</h1><p>هاد البيت الصغير كله إلك</p></section>
-<h2>إلنا مع بعض</h2><div class="grid" id="cnt"></div>
+<h2>إلنا مع بعض</h2><div class="grid" id="cnt"></div><p style="text-align:center;margin:10px 0 0;font-size:17px;color:var(--soft)">اكبسي عالمربعات 🤍</p>
 <h2>رسالة اليوم 🌅</h2><div class="tile" id="dm" style="padding:22px"></div>
 <h2>حكايتنا</h2><div id="tl"></div>
 <h2>دلعك عندي</h2><div class="nick" id="nk"></div>
@@ -106,10 +107,11 @@ function heart(){const h=document.createElement("span");h.className="h";h.textCo
 setInterval(heart,1100);
 function word(d){const s=document.createElement("span");s.className="w";s.textContent=N[Math.floor(Math.random()*N.length)][0];s.style.left=Math.random()*85+"vw";s.style.fontSize=22+Math.random()*26+"px";s.style.animationDuration=14+Math.random()*8+"s";s.style.animationDelay=-d+"s";document.body.append(s);setTimeout(()=>s.remove(),22000)}
 for(let i=0;i<7;i++)word(i*2.5);setInterval(()=>word(0),1700);
-const ok=()=>{$("gate").style.display="none";try{localStorage.setItem("bayan","1")}catch(e){}};
-try{if(localStorage.getItem("bayan"))$("gate").style.display="none"}catch(e){}
-const chk=()=>{const s=$("pw").value.replace(/[٠-٩]/g,c=>c.charCodeAt(0)-1632).replace(/\D/g,"");if(s==="20251111"||s==="11112025"){ok();au.play().catch(()=>{})}else $("err").textContent="لا يا بيان، فكري شوي 🤍"};
+const GD=[["أول مرة تعرفنا",2024,10,20],["ارتبطنا",2025,7,17],["أول مرة قلتلك بحبك",2025,11,11],["الخطبة",2026,7,15]];let gi=0,hid=0;
+function lock(){const l=ld("gl")-1;let i;do{i=Math.floor(Math.random()*GD.length)}while(i===l);gi=i;sv("gl",i+1);$("gq").textContent="في شي مخبّى إلك، اكتبي تاريخ: "+GD[i][0];$("pw").value="";$("err").textContent="";$("gate").style.display="flex";au.pause()}
+const chk=()=>{const[,y,m,d]=GD[gi],P=x=>String(x).padStart(2,"0"),n=$("pw").value.replace(/[٠-٩]/g,c=>c.charCodeAt(0)-1632).split(/\D+/).filter(Boolean);let r=false;if(n.length==3){const a=n.map(Number);r=(a[0]==d&&a[1]==m&&a[2]==y)||(a[0]==y&&a[1]==m&&a[2]==d)}else if(n.length==1)r=n[0]===P(d)+P(m)+y||n[0]===y+P(m)+P(d);if(r){$("gate").style.display="none";au.play().catch(()=>{})}else $("err").textContent="لا يا بيان، فكري شوي 🤍"};
 $("go").onclick=chk;$("pw").onkeydown=e=>{if(e.key==="Enter")chk()};
+document.addEventListener("visibilitychange",()=>{if(document.hidden)hid=Date.now();else if(hid&&Date.now()-hid>15000)lock()});
 const DM="صباح الخير يا أحلى بيان، يومك حلو لأنك فيه.|تذكري إني بفكر فيكي أكتر مما بتتخيلي.|أنا محظوظ كتير لأنك إلي.|ابتسمي، لأنو ابتسامتك بتنوّر دنيتي.|كل يوم معك بيزيدني حب.|إنتي أحلى قدر صار معي.|مهما كان يومك صعب، أنا جنبك.|بيونتي، اشتقتلك حتى وإنتي ببالي.|إنتي سبب ضحكتي كل يوم.|قلبي إلك وبس، من أول يوم ولآخر يوم.|أحلى شي بيومي لما بسمع صوتك.|بحبك أكتر من أمس وأقل من بكرا.|بيان، إنتي بيتي وأماني.|خلّي بالك من حالك، لأنك أغلى ما عندي.".split("|");
 $("dm").innerHTML=`<span class="nm" style="font-size:26px">${DM[Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5)%DM.length]}</span>`;
 [["صباح الخير يا بيان","voice1.mp3"],["لما تشتاقيلي","voice2.mp3"],["ليلة سعيدة","voice3.mp3"]].forEach(v=>{const d=document.createElement("details");d.innerHTML=`<summary>🎙️ ${v[0]}</summary>`;const a=document.createElement("audio");a.controls=true;a.preload="none";a.src=v[1];const q=document.createElement("p");q.textContent="التسجيل قريباً 💕";q.hidden=true;a.onerror=()=>{a.hidden=true;q.hidden=false};d.append(a,q);$("vo").append(d)});
@@ -123,5 +125,8 @@ const lvr=()=>{$("her").textContent=LV+BN;$("me").textContent=87967+Math.floor(L
 function ask(){const q=Q[QI%Q.length],c=$("qc");c.innerHTML="";const t=document.createElement("p");t.textContent=q[0];t.style.fontWeight=700;c.append(t);const f=document.createElement("p");f.style.minHeight="30px";
 [...q[1]].sort(()=>Math.random()-.5).forEach(o=>{const b=document.createElement("button");b.className="o";b.textContent=o;b.onclick=()=>{if(c.dataset.d)return;c.dataset.d=1;const r=o===q[1][0];b.classList.add(r?"ok":"no");if(r){BN+=1000;ST++;f.textContent="صح! +1000 💗";if(ST>=10){BN+=10000;ST=0;f.textContent="10 صح ورا بعض! +10000 🎉"}for(let i=0;i<15;i++)setTimeout(heart,i*70)}else{ST=0;f.textContent="الجواب: "+q[1][0]}QI++;sv("bn",BN);sv("st",ST);sv("qi",QI);lvr();const n=document.createElement("button");n.className="btn";n.textContent="كمّلي";n.onclick=()=>$("qz").classList.remove("on");c.append(n)};c.append(b)});c.append(f);delete c.dataset.d;$("qz").classList.add("on")}
 $("lv").onclick=()=>{LV++;sv("lv",LV);lvr();for(let i=0;i<3;i++)setTimeout(heart,i*90);if(LV%100===0)setTimeout(ask,600)};
+let busy=false;const T=[...$("cnt").children];
+T.forEach(t=>{t.tabIndex=0;t.setAttribute("role","button");t.style.cursor="pointer";const go=()=>{if(busy)return;busy=true;T.forEach((x,i)=>setTimeout(()=>{x.classList.add("lt");setTimeout(()=>x.classList.remove("lt"),i<3?900:4200)},i*800));setTimeout(()=>{const l=T[3],h=l.innerHTML;l.innerHTML="<b>بحبك</b><span>💗</span>";for(let i=0;i<20;i++)setTimeout(heart,i*80);setTimeout(()=>{l.innerHTML=h;busy=false},4000)},3*800+400)};t.onclick=go;t.onkeydown=e=>{if(e.key==="Enter"||e.key===" ")go()}});
+lock();
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script></body></html>
