@@ -234,7 +234,7 @@ jbt.onclick=()=>{if(jon)return;jon=true;js2=0;jt=45;jel=0;jsp=1;jw=[];jbt.style.
 document.addEventListener("play",e=>{document.querySelectorAll("audio").forEach(a=>{if(a!==e.target)a.pause()})},true);
 const WDS=[["w01","بحبك"],["w02","بيوني"],["w03","بيونتي"],["w04","بنبونة"],["w05","بينو"],["w06","حلوبي"],["w07","بيونة"],["w08","بيان"],["w09","حبيبتي"],["w10","عمري"],["w11","روحي"],["w12","قلبي"],["w13","عيوني"],["w14","حياتي"],["w15","دنيتي"],["w16","اشتقتلك"],["w17","بعشقك"],["w18","يا حلوتي"],["w19","يا قمري"],["w20","يا بنوتي"],["w21","إنتي أحلى شي"],["w22","إنتي إلي"],["w23","ما بقدر بلاكي"],["w24","يا نور عيوني"],["w25","صباح الخير"],["w26","ليلة سعيدة"],["w27","يا أغلى ما عندي"],["w28","بموت فيكي"],["w29","يا ملجئي"],["w30","يا أماني"]];
 const wa=$("wa"),wclr=()=>document.querySelectorAll(".wd.on").forEach(x=>x.classList.remove("on"));
-WDS.forEach(([id,t])=>{const b=document.createElement("button");b.className="wd";b.textContent=t;b.onclick=()=>{wclr();$("wdm").textContent="";b.classList.add("on");wa.src="words/"+id+".mp3";wa.currentTime=0;wa.play().catch(()=>{});const r=b.getBoundingClientRect();for(let i=0;i<3;i++)fxp(r.left+r.width/2+(i-1)*16,r.top,"♥")};$("wd").append(b)});
+WDS.forEach(([id,t])=>{const b=document.createElement("button");b.className="wd";b.textContent=t;b.onclick=()=>{wclr();$("wdm").textContent="";b.classList.add("on");wa.src=id+".mp3";wa.currentTime=0;wa.play().catch(()=>{});const r=b.getBoundingClientRect();for(let i=0;i<3;i++)fxp(r.left+r.width/2+(i-1)*16,r.top,"♥")};$("wd").append(b)});
 wa.onended=wa.onpause=wclr;wa.onerror=()=>{wclr();$("wdm").textContent="التسجيل قريباً 💕"};
 let side="A",fl=false;const SD=["A","B","C"];
 function tabs(t){SD.forEach(x=>$("t"+x).classList.toggle("on",x===t))}
