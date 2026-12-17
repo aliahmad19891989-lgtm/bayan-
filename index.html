@@ -85,6 +85,7 @@ body{min-height:100vh;background-repeat:no-repeat;background-attachment:fixed}
 .wm{position:absolute;left:0;top:0;padding:8px;color:var(--rose);text-align:center;will-change:transform;transition:opacity .25s,filter .25s}.wm small{display:block;font-size:13px;line-height:1.3;color:var(--soft);white-space:nowrap}
 .lz{position:absolute;height:3px;background:var(--rose);box-shadow:0 0 8px var(--rose);transform-origin:0 50%;border-radius:2px;pointer-events:none;animation:lzf .2s forwards}@keyframes lzf{to{opacity:0}}
 .sk2{animation:sk2 .4s}@keyframes sk2{25%{transform:translateX(calc(-50% - 7px))}75%{transform:translateX(calc(-50% + 7px))}}
+#wd{text-align:center}.wd{font:700 20px/1.5 "Aref Ruqaa",Amiri,serif;color:var(--ink);background:var(--card);border:1px solid var(--rose);border-radius:999px;padding:4px 16px;margin:4px;cursor:pointer;transition:transform .2s,background .2s,color .2s}.wd.on{background:var(--rose);color:#fff;transform:scale(1.1)}
 </style></head><body>
 <div id="gate"><h1>بيان 🌸</h1><p id="gq"></p>
 <input id="pw" inputmode="numeric" placeholder="يوم/شهر/سنة" autocomplete="off"><p id="err"></p><button class="btn" id="go">افتحي</button></div>
@@ -95,7 +96,8 @@ body{min-height:100vh;background-repeat:no-repeat;background-attachment:fixed}
 <h2>حكايتنا</h2><div id="tl"></div>
 <h2>دلعك عندي</h2><div class="nick" id="nk"></div>
 <h2>صوتي إلك 🎙️</h2><div id="vo"></div>
-<h2>شعر لإلك 📜</h2><div id="po"></div>
+<h2>كلماتي إلك 🎙️</h2><p style="text-align:center;margin:0 0 12px;color:var(--soft)">اكبسي على أي كلمة وبتسمعيني بقولها</p><div id="wd"></div><p id="wdm" class="gm"></p><audio id="wa" preload="none"></audio>
+<h2>غزل إلك 💌</h2><div id="po"></div>
 <h2>افتحيها لما…</h2><div id="lt"></div>
 <h2>ليش بحبك</h2><ul id="rs"></ul><div style="text-align:center"><button class="btn" id="more">سبب كمان 💗</button></div>
 <div id="inf">∞<small>وأسبابي ما بتخلص</small></div>
@@ -228,8 +230,12 @@ jg.addEventListener("pointerdown",e=>{if(!jon)return;const r=jg.getBoundingClien
 let tx=e.clientX-r.left,ty=e.clientY-r.top;const hit=best&&bd<40;if(hit){const b=best.el.getBoundingClientRect();tx=b.left+b.width/2-r.left;ty=b.top+b.height/2-r.top}
 laser(r.width/2+8,r.height-56,tx,ty);snd("laser");if(hit){best.d=1;best.el.style.opacity=0;best.el.style.filter="blur(5px)";setTimeout(()=>best.el.remove(),260);js2+=10;gpa(10);snd("pop");fxp(r.left+tx,r.top+ty,"+10")}});
 jbt.onclick=()=>{if(jon)return;jon=true;js2=0;jt=45;jel=0;jsp=1;jw=[];jbt.style.display="none";jl=performance.now();ju();snd("pop");requestAnimationFrame(jloop)};
-[["تخيّل بس — ناصر الوبير","poem1.mp3"],["أني رأيت من العيون عجائبا — المتنبي","poem2.mp3"],["يا فاتناً بالحب قلبي قد ملك","poem3.mp3"]].forEach(v=>{const d=document.createElement("details");d.innerHTML=`<summary>📜 ${v[0]}</summary>`;const a=document.createElement("audio");a.controls=true;a.preload="none";a.src=v[1];const q=document.createElement("p");q.textContent="التسجيل قريباً 💕";q.hidden=true;a.onerror=()=>{a.hidden=true;q.hidden=false};d.append(a,q);$("po").append(d)});
+[["يا ساكنةَ القلبِ ما أحلاكِ في نظري","poem1.mp3"],["إن قلتُ حبّكِ فالأشعارُ تعتذرُ","poem2.mp3"],["هواكِ في دمي يجري كما النَّفَسُ","poem3.mp3"]].forEach(v=>{const d=document.createElement("details");d.innerHTML=`<summary>🎧 ${v[0]}</summary>`;const a=document.createElement("audio");a.controls=true;a.preload="none";a.src=v[1];const q=document.createElement("p");q.textContent="التسجيل قريباً 💕";q.hidden=true;a.onerror=()=>{a.hidden=true;q.hidden=false};d.append(a,q);$("po").append(d)});
 document.addEventListener("play",e=>{document.querySelectorAll("audio").forEach(a=>{if(a!==e.target)a.pause()})},true);
+const WDS=[["w01","بحبك"],["w02","بيوني"],["w03","بيونتي"],["w04","بنبونة"],["w05","بينو"],["w06","حلوبي"],["w07","بيونة"],["w08","بيان"],["w09","حبيبتي"],["w10","عمري"],["w11","روحي"],["w12","قلبي"],["w13","عيوني"],["w14","حياتي"],["w15","دنيتي"],["w16","اشتقتلك"],["w17","بعشقك"],["w18","يا حلوتي"],["w19","يا قمري"],["w20","يا بنوتي"],["w21","إنتي أحلى شي"],["w22","إنتي إلي"],["w23","ما بقدر بلاكي"],["w24","يا نور عيوني"],["w25","صباح الخير"],["w26","ليلة سعيدة"],["w27","يا أغلى ما عندي"],["w28","بموت فيكي"],["w29","يا ملجئي"],["w30","يا أماني"]];
+const wa=$("wa"),wclr=()=>document.querySelectorAll(".wd.on").forEach(x=>x.classList.remove("on"));
+WDS.forEach(([id,t])=>{const b=document.createElement("button");b.className="wd";b.textContent=t;b.onclick=()=>{wclr();$("wdm").textContent="";b.classList.add("on");wa.src="words/"+id+".mp3";wa.currentTime=0;wa.play().catch(()=>{});const r=b.getBoundingClientRect();for(let i=0;i<3;i++)fxp(r.left+r.width/2+(i-1)*16,r.top,"♥")};$("wd").append(b)});
+wa.onended=wa.onpause=wclr;wa.onerror=()=>{wclr();$("wdm").textContent="التسجيل قريباً 💕"};
 let side="A",fl=false;const SD=["A","B","C"];
 function tabs(t){SD.forEach(x=>$("t"+x).classList.toggle("on",x===t))}
 function flip(t){if(fl||t===side)return;fl=true;snd("flip");if(t!=="B")STOP.forEach(f=>f());const o=$("s"+side),n=$("s"+t);o.classList.add("fo");setTimeout(()=>{o.hidden=true;o.classList.remove("fo");n.hidden=false;n.classList.add("fi");scrollTo(0,0);side=t;tabs(t);setTimeout(()=>{n.classList.remove("fi");fl=false},340)},320)}
