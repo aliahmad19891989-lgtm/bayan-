@@ -68,7 +68,7 @@ button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid
 .q{position:absolute;top:-50px;font-family:"Aref Ruqaa",serif;color:var(--rose);cursor:pointer;user-select:none;padding:8px;animation:dn linear forwards}
 @keyframes dn{to{transform:translateY(400px)}}
 @media (prefers-reduced-motion:reduce){.s{animation:none!important}}
-#sf{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:10;font:18px Amiri,serif;background:var(--card);color:var(--ink);border:1px solid var(--rose);border-radius:999px;padding:6px 14px;cursor:pointer}
+#sf,#up{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:10;font:18px Amiri,serif;background:var(--card);color:var(--ink);border:1px solid var(--rose);border-radius:999px;padding:6px 14px;cursor:pointer}
 #nv{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);z-index:15;display:flex;gap:4px;background:var(--card);border:1px solid var(--rose);border-radius:999px;padding:4px}
 #nv button{white-space:nowrap;line-height:1.5;font:700 17px/1.5 "Aref Ruqaa",Amiri,serif;border:0;border-radius:999px;padding:6px 12px;background:transparent;color:var(--ink);cursor:pointer}#nv button.on{background:var(--rose);color:#fff}
 .fo{animation:fo .32s ease-in forwards}.fi{animation:fi .32s ease-out}
@@ -86,6 +86,7 @@ body{min-height:100vh;background-repeat:no-repeat;background-attachment:fixed}
 .lz{position:absolute;height:3px;background:var(--rose);box-shadow:0 0 8px var(--rose);transform-origin:0 50%;border-radius:2px;pointer-events:none;animation:lzf .2s forwards}@keyframes lzf{to{opacity:0}}
 .sk2{animation:sk2 .4s}@keyframes sk2{25%{transform:translateX(calc(-50% - 7px))}75%{transform:translateX(calc(-50% + 7px))}}
 #wd{text-align:center}.wd{font:700 20px/1.5 "Aref Ruqaa",Amiri,serif;color:var(--ink);background:var(--card);border:1px solid var(--rose);border-radius:999px;padding:4px 16px;margin:4px;cursor:pointer;transition:transform .2s,background .2s,color .2s}.wd.on{background:var(--rose);color:#fff;transform:scale(1.1)}
+#up{right:76px;left:auto}
 </style></head><body>
 <div id="gate"><h1>بيان 🌸</h1><p id="gq"></p>
 <input id="pw" inputmode="numeric" placeholder="يوم/شهر/سنة" autocomplete="off"><p id="err"></p><button class="btn" id="go">افتحي</button></div>
@@ -104,7 +105,7 @@ body{min-height:100vh;background-repeat:no-repeat;background-attachment:fixed}
 <section class="fin"><h2>سؤال أخير</h2><div class="nm">بتحبيني؟</div>
 <div class="row"><button class="btn" id="yes">أكيد</button><button class="btn" id="no">لا</button></div>
 <p id="yes-msg">وأنا بحبك يا بيان، من هلق ولآخر العمر 🤍</p></section>
-</div>
+<p id="ver" style="text-align:center;font-size:13px;color:var(--soft);opacity:.7;margin:30px 0 0"></p></div>
 <div class="sd" id="sB" hidden><section class="hero" style="padding-top:96px"><h1 style="font-size:64px">ألعابنا</h1><p>كل نقطة بتجمعيها بتزيد رقمك وبتنقص رقمي 😉</p></section>
 <h2>قديش منحب بعض؟</h2>
 <div class="grid"><div class="tile"><b id="me">87967</b><span>قديش بحبك أنا</span></div>
@@ -124,6 +125,7 @@ body{min-height:100vh;background-repeat:no-repeat;background-attachment:fixed}
 <p id="cm" style="text-align:center;color:var(--soft);min-height:40px;margin:16px 0 0">في شي عم يتجهّز، بس التاريخ لسا سر 🤫</p></div>
 </main>
 <div id="qz"><div class="c" id="qc"></div></div>
+<button id="up" aria-label="تحديث">🔄</button>
 <button id="sf" aria-label="الأصوات">🔊</button>
 <button id="mus" aria-label="تشغيل الأغنية">🎵 أحلى رسمة</button>
 <audio id="au" loop src="audio.mp3"></audio>
@@ -243,5 +245,8 @@ SD.forEach(x=>$("t"+x).onclick=()=>flip(x));
 const LM=["لسا بدري 🤫","السر مقفول لحد وقتو 💗","صبرك شوي يا بيان 🎁"];let li=0;
 ["lm","ld"].forEach(id=>{$(id).onclick=function(){snd("no");this.classList.remove("sk");void this.offsetWidth;this.classList.add("sk");$("cm").textContent=LM[li++%LM.length]}});
 lock();
-if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+const VER=28;$("ver").textContent="نسخة "+VER;
+async function upd(){$("up").textContent="⏳";try{if("serviceWorker" in navigator){const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.unregister()))}if(window.caches){const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)))}}catch(e){}location.replace(location.pathname+"?u="+Date.now())}
+$("up").onclick=upd;
+if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).catch(()=>{});document.addEventListener("visibilitychange",()=>{if(!document.hidden)navigator.serviceWorker.getRegistration().then(r=>r&&r.update()).catch(()=>{})})}
 </script></body></html>
