@@ -121,6 +121,16 @@ body{min-height:100vh;background-repeat:no-repeat;background-attachment:fixed}
 .wbd{font-size:13px;color:var(--soft);opacity:.75;margin-top:6px;min-height:18px}.wbn{position:absolute;top:-11px;left:12px;background:var(--rose);color:#fff;border-radius:999px;font-size:15px;line-height:1.6;padding:0 12px;animation:wbp 1.4s ease-in-out infinite}@keyframes wbp{50%{transform:scale(1.13)}}
 #wbe{margin-top:12px;text-align:center}#wbe textarea{width:100%;min-height:92px;border-radius:20px;border:2px solid var(--rose);background:var(--card);color:var(--ink);font:21px/1.6 Amiri,serif;padding:12px;resize:none}
 .ov{position:fixed;inset:0;z-index:40;background:rgba(40,10,40,.55);display:none;align-items:center;justify-content:center;padding:20px}.ov.on{display:flex}.ovc{background:var(--card);border-radius:28px;padding:22px;max-width:320px;width:100%;text-align:center}
+#chb{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:10;width:54px;height:54px;border-radius:50%;border:2px solid var(--rose);background:var(--card);font-size:26px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}#chb[hidden]{display:none}
+#chn{position:absolute;top:-7px;right:-7px;min-width:22px;height:22px;border-radius:11px;background:var(--rose);color:#fff;font:700 13px/22px system-ui,sans-serif;text-align:center;font-style:normal;padding:0 5px;animation:wbp 1.4s ease-in-out infinite}#chn[hidden]{display:none}
+#ch{position:fixed;left:0;right:0;top:0;height:100%;z-index:35;background:var(--bg);display:flex;flex-direction:column}#ch[hidden]{display:none}
+.chh{display:flex;align-items:center;justify-content:space-between;padding:calc(10px + env(safe-area-inset-top,0px)) 14px 10px;border-bottom:1px solid var(--blush);background:var(--card)}.chh b{font:700 23px "Aref Ruqaa",Amiri,serif;color:var(--rose)}.chh button{background:none;border:0;font-size:22px;color:var(--ink);cursor:pointer;width:44px;height:36px}.chh button[hidden]{visibility:hidden;display:block}
+#chl{flex:1;overflow-y:auto;padding:12px 12px 6px;display:flex;flex-direction:column;gap:6px;-webkit-overflow-scrolling:touch}
+.cm{max-width:82%;padding:7px 13px 3px;border-radius:20px;line-height:1.7;word-break:break-word;white-space:pre-wrap;font-size:20px}.cm.me{align-self:flex-start;background:var(--rose);color:#fff;border-bottom-right-radius:6px}.cm.th{align-self:flex-end;background:var(--card);border:1px solid var(--blush);color:var(--ink);border-bottom-left-radius:6px}
+.cm small{display:block;font:12px/1.5 system-ui,sans-serif;opacity:.8;text-align:end;direction:ltr}.cm .tk.sn{color:#ffe08a;opacity:1}.cm.x{opacity:.65;cursor:pointer}
+.cd{align-self:center;font-size:13px;color:var(--soft);background:var(--blush);border-radius:999px;padding:0 14px;margin:8px 0 2px}.ce{margin:auto;text-align:center;color:var(--soft)}
+.che{padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--blush);background:var(--card)}.chq{display:flex;gap:2px;overflow-x:auto;padding-bottom:6px}.chq button{flex:0 0 auto;background:none;border:0;font-size:25px;cursor:pointer;padding:0 7px}
+.chr{display:flex;gap:8px;align-items:flex-end}.chr textarea{flex:1;border-radius:22px;border:2px solid var(--rose);background:var(--bg);color:var(--ink);font:20px/1.5 Amiri,serif;padding:8px 14px;resize:none;max-height:110px;min-height:44px}
 </style></head><body>
 <div id="gate"><h1>بيان 🌸</h1><p id="gq"></p>
 <input id="pw" inputmode="numeric" placeholder="يوم/شهر/سنة" autocomplete="off"><p id="err"></p><button class="btn" id="go">افتحي</button></div>
@@ -172,6 +182,8 @@ body{min-height:100vh;background-repeat:no-repeat;background-attachment:fixed}
 </main>
 <div id="qz"><div class="c" id="qc"></div></div>
 <button id="up" aria-label="تحديث">🔄</button>
+<button id="chb" aria-label="دردشة" hidden>💬<i id="chn" hidden></i></button>
+<div id="ch" hidden><div class="chh"><button id="chx" aria-label="إغلاق">✕</button><b>💬 دردشتنا</b><button id="chd" aria-label="مسح" hidden>🗑️</button></div><div id="chl"></div><div class="che"><div class="chq" id="chq"></div><div class="chr"><textarea id="chi" rows="1" maxlength="500"></textarea><button id="chs" class="btn" style="font-size:19px;padding:6px 18px">إرسال</button></div></div></div>
 <button id="sf" aria-label="الأصوات">🔊</button>
 <button id="mus" aria-label="تشغيل الأغنية">🎵 أحلى رسمة</button>
 <audio id="au" loop src="audio.mp3"></audio>
@@ -340,6 +352,49 @@ $("wbpo").onclick=()=>{if($("wbpi").value===WPIN){ROLE="him";try{localStorage.se
 $("wbpx").onclick=()=>$("wbp").classList.remove("on");$("wbpb").onclick=()=>{ROLE="her";try{localStorage.setItem("role","her")}catch(e){}$("wbp").classList.remove("on");wbEd=null;$("wbe").hidden=true;wbr()};
 if(location.hash==="#me")setTimeout(wpin,600);addEventListener("hashchange",()=>{if(location.hash==="#me")wpin()});
 if(DEMO||DBU){$("wb").hidden=false;wbr();wbpull(true);setInterval(()=>{if(!document.hidden)wbpull(false);else{}},4000);setInterval(wbr,60000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)wbpull(false)})}
+/* chat: messages live under /chat, tiny /meta {last, sh, sr} is polled so it costs almost nothing */
+const chReady=DEMO||!!DBU;let CH=[],CM={last:0,sh:0,sr:0},chOpen=false,chInit=false,chKnown=new Set(),chArm=false;
+const cho=()=>ROLE==="him"?"her":"him",chSeen=()=>ROLE==="him"?CM.sh:CM.sr;
+const dtr=()=>{try{return JSON.parse(localStorage.getItem("demo_tree")||"{}")}catch(e){return{}}};
+async function cdb(m,path,body){
+ if(DEMO){const t=dtr();let o=t;if(m==="GET"){for(const k of (path||"").split("/").filter(Boolean))o=o&&o[k];return o===undefined?null:o}
+  const set=(pa,v)=>{const k=pa.split("/");let q=t;for(let i=0;i<k.length-1;i++)q=q[k[i]]=q[k[i]]||{};if(v===null)delete q[k[k.length-1]];else q[k[k.length-1]]=v};
+  if(m==="PATCH"){for(const k in body)set(k,body[k])}else if(m==="DELETE")set(path,null);try{localStorage.setItem("demo_tree",JSON.stringify(t))}catch(e){}return null}
+ const u=DBU+"/"+WBK+(path?"/"+path:"")+".json"+(m==="GET"&&path==="chat"?"?orderBy=%22%24key%22&limitToLast=80":"");
+ const r=await fetch(u,{method:m,body:body===undefined?undefined:JSON.stringify(body),cache:"no-store"});
+ if(!r.ok){if(m==="GET"&&path==="chat"){const r2=await fetch(DBU+"/"+WBK+"/chat.json",{cache:"no-store"});if(r2.ok)return await r2.json()}throw 0}
+ return m==="GET"?await r.json():null}
+const chtime=ts=>{const d=new Date(ts);return String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")};
+const chday=ts=>{const d=new Date(ts),n=new Date(),z=x=>new Date(x.getFullYear(),x.getMonth(),x.getDate()).getTime(),k=Math.round((z(n)-z(d))/864e5);return k===0?"اليوم":k===1?"أمس":d.getDate()+"/"+(d.getMonth()+1)+"/"+d.getFullYear()};
+function chbadge(){const n=CH.filter(x=>x.f===cho()&&x.ts>chSeen()).length;$("chn").textContent=n>99?"99+":n;$("chn").hidden=!(n>0&&!chOpen)}
+function chrender(stick){const L=$("chl"),near=L.scrollHeight-L.scrollTop-L.clientHeight<90;L.innerHTML="";
+ if(!CH.length){const e=document.createElement("div");e.className="ce";e.textContent=ROLE==="him"?"ابدأ الحكي مع بيان 💗":"ابدئي الحكي مع حبيبك 💗";L.append(e)}
+ let last="";CH.forEach(m=>{const dy=chday(m.ts);if(dy!==last){last=dy;const d=document.createElement("div");d.className="cd";d.textContent=dy;L.append(d)}
+  const b=document.createElement("div"),mine=m.f===ROLE;b.className="cm "+(mine?"me":"th")+(m.x?" x":"");b.append(document.createTextNode(m.t));const s=document.createElement("small");s.textContent=chtime(m.ts);
+  if(mine){const k=document.createElement("span");k.className="tk";if(m.x){k.textContent=" ⚠ اكبس لتعيد";b.onclick=()=>chretry(m)}else if(m.p)k.textContent=" 🕓";else if(m.ts<=(ROLE==="him"?CM.sr:CM.sh)){k.textContent=" ✓✓";k.classList.add("sn")}else k.textContent=" ✓";s.append(k)}
+  b.append(s);L.append(b)});
+ if(stick||near)L.scrollTop=L.scrollHeight;
+ const o=CH.filter(x=>x.f===cho()).reduce((a,x)=>Math.max(a,x.ts),0);if(chOpen&&!document.hidden&&o>chSeen()){const f=ROLE==="him"?"sh":"sr";if(ROLE==="him")CM.sh=o;else CM.sr=o;cdb("PATCH","meta",{[f]:o}).catch(()=>{})}
+ chbadge();$("chd").hidden=ROLE!=="him";$("chi").placeholder=ROLE==="him"?"اكتب رسالة لبيان...":"اكتبي رسالة لحبيبك..."}
+async function chfetch(){const d=(await cdb("GET","chat"))||{},arr=Object.keys(d).sort().map(k=>Object.assign({id:k},d[k])),have=new Set(arr.map(x=>x.id)),loc=CH.filter(x=>(x.p||x.x)&&!have.has(x.id));
+ const fresh=arr.filter(x=>x.f===cho()&&!chKnown.has(x.id));arr.forEach(x=>chKnown.add(x.id));CH=arr.concat(loc);
+ if(chInit&&fresh.length&&!document.hidden){snd("chime");if(!chOpen)for(let k=0;k<8;k++)setTimeout(heart,k*90)}chInit=true;chrender()}
+async function chpoll(force){if(!chReady||document.hidden)return;try{const m=(await cdb("GET","meta"))||{},pv=CM;CM={last:m.last||0,sh:m.sh||0,sr:m.sr||0};
+ if(force||CM.last!==pv.last||!chInit)await chfetch();else if(CM.sh!==pv.sh||CM.sr!==pv.sr)chrender();else chbadge()}catch(e){}}
+function chgrow(){const t=$("chi");t.style.height="auto";t.style.height=Math.min(t.scrollHeight,110)+"px"}
+async function chsend(){const t=$("chi").value.trim();if(!t)return;const ts=Date.now(),id=ts+"_"+Math.random().toString(36).slice(2,6),m={id,f:ROLE,t:t.slice(0,500),ts,p:1};CH.push(m);chKnown.add(id);$("chi").value="";chgrow();chrender(true);snd("pop");await chpost(m)}
+async function chpost(m){m.x=0;m.p=1;try{await cdb("PATCH","",{["chat/"+m.id]:{f:m.f,t:m.t,ts:m.ts},"meta/last":m.ts});m.p=0;CM.last=m.ts;chrender(true)}catch(e){m.p=0;m.x=1;chrender(true)}}
+const chretry=m=>{chrender();chpost(m)};
+function chfit(){const v=window.visualViewport;$("ch").style.height=(v?v.height:innerHeight)+"px";$("ch").style.top=(v?v.offsetTop:0)+"px"}
+function chopen(){if(chOpen)return;chOpen=true;$("ch").hidden=false;document.body.style.overflow="hidden";chfit();chrender(true);chpoll(true);snd("flip")}
+function chclose(){chOpen=false;$("ch").hidden=true;document.body.style.overflow="";chbadge()}
+if(chReady){$("chb").hidden=false;
+ ["💗","😘","🥰","😍","🌹","😂","🥺","😴","🔥","🤗","✨","🎀"].forEach(e=>{const b=document.createElement("button");b.textContent=e;b.onclick=()=>{const t=$("chi"),a=t.selectionStart??t.value.length;t.value=t.value.slice(0,a)+e+t.value.slice(t.selectionEnd??a);t.focus();t.selectionStart=t.selectionEnd=a+e.length;chgrow()};$("chq").append(b)});
+ $("chb").onclick=chopen;$("chx").onclick=chclose;$("chs").onclick=chsend;$("chi").oninput=chgrow;$("chi").onkeydown=e=>{if(e.key==="Enter"&&!e.shiftKey&&!/Mobi|Android|iPhone/i.test(navigator.userAgent)){e.preventDefault();chsend()}};
+ $("chd").onclick=async()=>{const b=$("chd");if(!chArm){chArm=true;b.textContent="متأكد؟";setTimeout(()=>{chArm=false;b.textContent="🗑️"},3000);return}chArm=false;b.textContent="🗑️";try{await cdb("DELETE","chat");await cdb("PATCH","",{"meta/last":Date.now()});CH=[];chKnown.clear();chrender()}catch(e){}};
+ if(window.visualViewport){visualViewport.addEventListener("resize",()=>{if(chOpen){chfit();const L=$("chl");L.scrollTop=L.scrollHeight}});visualViewport.addEventListener("scroll",()=>{if(chOpen)chfit()})}
+ document.addEventListener("visibilitychange",()=>{if(!document.hidden)chpoll(false)});
+ (function lp(){chpoll(false);setTimeout(lp,chOpen?2000:6000)})()}
 let side="A",fl=false;const SD=["A","B","C"];
 function tabs(t){SD.forEach(x=>$("t"+x).classList.toggle("on",x===t))}
 function flip(t){if(fl||t===side)return;fl=true;snd("flip");if(t!=="B")STOP.forEach(f=>f());const o=$("s"+side),n=$("s"+t);o.classList.add("fo");setTimeout(()=>{o.hidden=true;o.classList.remove("fo");n.hidden=false;n.classList.add("fi");scrollTo(0,0);side=t;tabs(t);setTimeout(()=>{n.classList.remove("fi");fl=false},340)},320)}
@@ -347,7 +402,7 @@ SD.forEach(x=>$("t"+x).onclick=()=>flip(x));
 const LM=["لسا بدري 🤫","السر مقفول لحد وقتو 💗","صبرك شوي يا بيان 🎁"];let li=0;
 ["lm","ld"].forEach(id=>{$(id).onclick=function(){snd("no");this.classList.remove("sk");void this.offsetWidth;this.classList.add("sk");$("cm").textContent=LM[li++%LM.length]}});
 lock();
-const VER=33;$("ver").textContent="نسخة "+VER;
+const VER=34;$("ver").textContent="نسخة "+VER;
 async function upd(){$("up").textContent="⏳";try{if("serviceWorker" in navigator){const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.unregister()))}if(window.caches){const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)))}}catch(e){}location.replace(location.pathname+"?u="+Date.now())}
 $("up").onclick=upd;
 if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).catch(()=>{});document.addEventListener("visibilitychange",()=>{if(!document.hidden)navigator.serviceWorker.getRegistration().then(r=>r&&r.update()).catch(()=>{})})}
