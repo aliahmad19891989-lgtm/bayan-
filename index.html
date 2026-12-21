@@ -115,12 +115,24 @@ body{min-height:100vh;background-repeat:no-repeat;background-attachment:fixed}
 @media (prefers-reduced-motion:reduce){#mig::after,.cl,.sst{animation:none}}
 .gz.gzin{animation:in .9s}
 .lkc{background:var(--card);border:2px dashed var(--rose);border-radius:28px;padding:22px 16px;text-align:center;margin:44px 0 14px}.lki{font-size:46px;line-height:1.3;animation:lkb 2.6s ease-in-out infinite}@keyframes lkb{50%{transform:translateY(-5px) rotate(-7deg)}}.lkt{color:var(--soft);margin:2px 0 6px}.lkd{font:700 30px "Aref Ruqaa",Amiri,serif;color:var(--rose)}.lkd span{direction:ltr;unicode-bidi:isolate;letter-spacing:1px}
+#wb{margin:24px 0 4px}.wbg{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.wbx{position:relative;background:var(--card);border:1px solid var(--blush);border-radius:28px 28px 28px 8px;padding:14px 12px 12px;min-height:178px;display:flex;flex-direction:column;align-items:center;text-align:center;cursor:pointer;transition:box-shadow .3s,transform .2s}.wbx.mine{border:2px solid var(--rose)}.wbx.nw{box-shadow:0 0 0 3px var(--gold),0 0 22px var(--gold)}
+.wbh{font:700 18px/1.4 "Aref Ruqaa",Amiri,serif;color:var(--gold);margin-bottom:6px}.wbt{flex:1;display:flex;align-items:center;justify-content:center;font:700 21px/1.6 "Aref Ruqaa",Amiri,serif;color:var(--ink);word-break:break-word}.wbt.e{font:16px/1.6 Amiri,serif;color:var(--soft);opacity:.85}
+.wbd{font-size:13px;color:var(--soft);opacity:.75;margin-top:6px;min-height:18px}.wbn{position:absolute;top:-11px;left:12px;background:var(--rose);color:#fff;border-radius:999px;font-size:15px;line-height:1.6;padding:0 12px;animation:wbp 1.4s ease-in-out infinite}@keyframes wbp{50%{transform:scale(1.13)}}
+#wbe{margin-top:12px;text-align:center}#wbe textarea{width:100%;min-height:92px;border-radius:20px;border:2px solid var(--rose);background:var(--card);color:var(--ink);font:21px/1.6 Amiri,serif;padding:12px;resize:none}
+.ov{position:fixed;inset:0;z-index:40;background:rgba(40,10,40,.55);display:none;align-items:center;justify-content:center;padding:20px}.ov.on{display:flex}.ovc{background:var(--card);border-radius:28px;padding:22px;max-width:320px;width:100%;text-align:center}
 </style></head><body>
 <div id="gate"><h1>بيان 🌸</h1><p id="gq"></p>
 <input id="pw" inputmode="numeric" placeholder="يوم/شهر/سنة" autocomplete="off"><p id="err"></p><button class="btn" id="go">افتحي</button></div>
 <nav id="nv"><button id="tC">🎁 قريباً</button><button id="tA" class="on">💌 حكايتنا</button><button id="tB">🎮 ألعابنا</button></nav>
 <main>
-<div class="sd" id="sA"><section class="hero"><h1>بيان</h1><p id="gr" style="font:700 28px 'Aref Ruqaa',serif;color:var(--rose)"></p><p>هاد البيت الصغير كله إلك</p></section><h2>إلنا مع بعض</h2><div class="grid" id="cnt"></div><p style="text-align:center;margin:10px 0 0;font-size:17px;color:var(--soft)">اكبسي عالمربعات 🤍</p>
+<div class="sd" id="sA"><section class="hero"><h1>بيان</h1><p id="gr" style="font:700 28px 'Aref Ruqaa',serif;color:var(--rose)"></p><p>هاد البيت الصغير كله إلك</p></section><section id="wb" hidden>
+<div class="wbg"><div class="wbx" id="wb1"><div class="wbh" id="wb1h"></div><div class="wbt" id="wb1t"></div><div class="wbd" id="wb1d"></div><div class="wbn" id="wb1n" hidden>جديد ✨</div></div>
+<div class="wbx" id="wb2"><div class="wbh" id="wb2h"></div><div class="wbt" id="wb2t"></div><div class="wbd" id="wb2d"></div><div class="wbn" id="wb2n" hidden>جديد ✨</div></div></div>
+<div id="wbe" hidden><textarea id="wbi" maxlength="80" placeholder="اكتبي كلمة من قلبك..."></textarea><div style="margin-top:8px"><button class="btn" id="wbs" style="font-size:20px;padding:6px 24px">حفظ 💌</button> <button class="btn" id="wbc" style="font-size:20px;padding:6px 24px;background:var(--blush);color:var(--ink)">إلغاء</button></div><p id="wbm" class="gm"></p></div>
+</section>
+<div class="ov" id="wbp"><div class="ovc"><p id="wbpt" style="margin:0 0 10px">اكتب الرقم السري</p><input id="wbpi" type="password" inputmode="numeric" autocomplete="off" style="font:26px Amiri,serif;text-align:center;width:160px;padding:6px;border-radius:16px;border:2px solid var(--rose);background:var(--card);color:var(--ink);direction:ltr"><p id="wbpe" class="gm" style="min-height:24px"></p><button class="btn" id="wbpo" style="font-size:20px;padding:6px 22px">تأكيد</button> <button class="btn" id="wbpx" style="font-size:20px;padding:6px 22px;background:var(--blush);color:var(--ink)">إغلاق</button><p style="margin:14px 0 0"><button id="wbpb" style="display:none;background:none;border:0;color:var(--soft);font:inherit;text-decoration:underline;cursor:pointer">رجوع لوضع بيان</button></p></div></div>
+<h2>إلنا مع بعض</h2><div class="grid" id="cnt"></div><p style="text-align:center;margin:10px 0 0;font-size:17px;color:var(--soft)">اكبسي عالمربعات 🤍</p>
 <h2>رسالة اليوم 🌅</h2><div class="tile" id="dm" style="padding:22px"></div>
 <h2>حكايتنا</h2><div id="tl"></div>
 <h2>دلعك عندي</h2><div class="nick" id="nk"></div>
@@ -304,6 +316,30 @@ const GZ=[...document.querySelectorAll(".gz")];
 GZ.forEach((g,i)=>{const c=document.createElement("div");c.className="lkc";c.innerHTML='<div class="lki">🔒</div><div class="lkt">في مفاجأة إلك بتنفتح بعد</div><div class="lkd"></div>';g.before(c);g.hidden=true;g._c=c;g._t=gz0+GZH[i]*36e5});
 function gztick(){const now=Date.now(),all=location.hash==="#unlock";GZ.forEach(g=>{if(!g._c)return;const r=g._t-now;if(all||r<=0){const live=!all&&r>-4000&&!g._seen;g.hidden=false;g._c.remove();g._c=null;if(live){g.classList.add("gzin");snd("big");for(let k=0;k<14;k++)setTimeout(heart,k*90)}}else{const s=Math.ceil(r/1e3),d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),z=n=>String(n).padStart(2,"0");g._c.querySelector(".lkd").innerHTML=(d?d+" يوم · ":"")+'<span>'+z(h)+":"+z(m)+":"+z(s%60)+"</span>"}})}
 gztick();setInterval(gztick,1000);addEventListener("hashchange",gztick);
+/* two shared words: his word to her, her word to him (live via an online database) */
+const DBU=(window.BAYAN_DB||"https://bayan2-19935-default-rtdb.asia-southeast1.firebasedatabase.app").replace(/\/+$/,""),DEMO=!!window.BAYAN_DEMO,WBK="bayan_a7374b99c0fc7a24fc4a",WPIN="0000";
+let ROLE="her";try{ROLE=localStorage.getItem("role")==="him"?"him":"her"}catch(e){}
+let WS={him:null,her:null},wbReady=false,wbEd=null;
+async function dbGet(){if(DEMO){try{return JSON.parse(localStorage.getItem("demo_db")||"{}")}catch(e){return{}}}const r=await fetch(DBU+"/"+WBK+".json",{cache:"no-store"});if(!r.ok)throw 0;return (await r.json())||{}}
+async function dbPut(w,v){if(DEMO){const d=await dbGet();d[w]=v;try{localStorage.setItem("demo_db",JSON.stringify(d))}catch(e){}return}const r=await fetch(DBU+"/"+WBK+"/"+w+".json",{method:"PUT",body:JSON.stringify(v)});if(!r.ok)throw 0}
+const wago=ts=>{if(!ts)return"";const m=Math.floor((Date.now()-ts)/6e4);return m<1?"هلق":m<60?"قبل "+m+" دقيقة":m<1440?"قبل "+Math.floor(m/60)+" ساعة":"قبل "+Math.floor(m/1440)+" يوم"};
+function wbr(){const me=ROLE;const T={him:{b1:"كلمتي إلك",b2:"كلمتك إلي"},her:{b1:"كلمة حبيبك إلك",b2:"كلمتك لحبيبك"}}[me];
+ [["him",1],["her",2]].forEach(([who,n])=>{const m=WS[who],mine=who===me,bx=$("wb"+n),tx=$("wb"+n+"t");$("wb"+n+"h").textContent=T["b"+n];bx.classList.toggle("mine",mine);
+ if(m&&m.t){tx.textContent=m.t;tx.classList.remove("e")}else{tx.textContent=mine?(me==="him"?"اكبس واكتبلها كلمة 💌":"اكبسي واكتبيله كلمة 💌"):(me==="him"?"لسا ما كتبتلك شي 🤍":"لسا ما كتبلك شي 🤍");tx.classList.add("e")}
+ $("wb"+n+"d").textContent=m&&m.ts?wago(m.ts):"";const nw=!mine&&m&&m.ts>ld("seen_"+who);$("wb"+n+"n").hidden=!nw;bx.classList.toggle("nw",!!nw)})}
+async function wbpull(first){try{const d=await dbGet(),o=ROLE==="him"?"her":"him",old=WS[o]&&WS[o].ts;WS.him=d.him||null;WS.her=d.her||null;wbr();if(!first&&WS[o]&&WS[o].ts>(old||0)&&!document.hidden){snd("chime");for(let k=0;k<10;k++)setTimeout(heart,k*90)}}catch(e){}}
+let wbSeenT=null;new IntersectionObserver(en=>{clearTimeout(wbSeenT);if(en[0].isIntersecting)wbSeenT=setTimeout(()=>{const o=ROLE==="him"?"her":"him";if(WS[o]&&WS[o].ts){sv("seen_"+o,WS[o].ts);wbr()}},2500)},{threshold:.6}).observe($("wb1"));
+function wbedit(who){wbEd=who;$("wbi").value=(WS[who]&&WS[who].t)||"";$("wbm").textContent="";$("wbe").hidden=false;$("wbi").focus();$("wbe").scrollIntoView({block:"center",behavior:"smooth"})}
+$("wb1").onclick=()=>{snd("flip");if(ROLE==="him")wbedit("him")};$("wb2").onclick=()=>{snd("flip");if(ROLE==="her")wbedit("her")};
+$("wbc").onclick=()=>{$("wbe").hidden=true;wbEd=null};
+$("wbs").onclick=async()=>{const t=$("wbi").value.trim();if(!wbEd)return;const v={t,ts:Date.now()};$("wbs").disabled=true;try{await dbPut(wbEd,v);WS[wbEd]=t?v:null;if(!t)WS[wbEd]=null;wbr();snd("ok");$("wbm").textContent="انحفظت 💗";setTimeout(()=>{$("wbe").hidden=true;wbEd=null;$("wbm").textContent=""},900)}catch(e){$("wbm").textContent="ما انحفظت، تأكدي من النت وجرّبي كمان مرة"}$("wbs").disabled=false};
+/* switching to his side needs his secret number: 7 quick taps on the big name, or open the link with #me */
+let wtap=0,wtt=null;function wpin(){$("wbpi").value="";$("wbpe").textContent="";$("wbpb").style.display=ROLE==="him"?"inline":"none";$("wbpt").textContent=ROLE==="him"?"أنت هلق بوضع حبيب بيان":"اكتب الرقم السري";$("wbp").classList.add("on");setTimeout(()=>$("wbpi").focus(),50)}
+document.querySelector("#sA .hero h1").addEventListener("click",()=>{clearTimeout(wtt);wtap++;wtt=setTimeout(()=>wtap=0,4000);if(wtap>=7){wtap=0;wpin()}});
+$("wbpo").onclick=()=>{if($("wbpi").value===WPIN){ROLE="him";try{localStorage.setItem("role","him")}catch(e){}$("wbp").classList.remove("on");wbr();snd("ok")}else{$("wbpe").textContent="الرقم غلط";snd("no")}};
+$("wbpx").onclick=()=>$("wbp").classList.remove("on");$("wbpb").onclick=()=>{ROLE="her";try{localStorage.setItem("role","her")}catch(e){}$("wbp").classList.remove("on");wbEd=null;$("wbe").hidden=true;wbr()};
+if(location.hash==="#me")setTimeout(wpin,600);addEventListener("hashchange",()=>{if(location.hash==="#me")wpin()});
+if(DEMO||DBU){$("wb").hidden=false;wbr();wbpull(true);setInterval(()=>{if(!document.hidden)wbpull(false);else{}},4000);setInterval(wbr,60000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)wbpull(false)})}
 let side="A",fl=false;const SD=["A","B","C"];
 function tabs(t){SD.forEach(x=>$("t"+x).classList.toggle("on",x===t))}
 function flip(t){if(fl||t===side)return;fl=true;snd("flip");if(t!=="B")STOP.forEach(f=>f());const o=$("s"+side),n=$("s"+t);o.classList.add("fo");setTimeout(()=>{o.hidden=true;o.classList.remove("fo");n.hidden=false;n.classList.add("fi");scrollTo(0,0);side=t;tabs(t);setTimeout(()=>{n.classList.remove("fi");fl=false},340)},320)}
@@ -311,7 +347,7 @@ SD.forEach(x=>$("t"+x).onclick=()=>flip(x));
 const LM=["لسا بدري 🤫","السر مقفول لحد وقتو 💗","صبرك شوي يا بيان 🎁"];let li=0;
 ["lm","ld"].forEach(id=>{$(id).onclick=function(){snd("no");this.classList.remove("sk");void this.offsetWidth;this.classList.add("sk");$("cm").textContent=LM[li++%LM.length]}});
 lock();
-const VER=31;$("ver").textContent="نسخة "+VER;
+const VER=33;$("ver").textContent="نسخة "+VER;
 async function upd(){$("up").textContent="⏳";try{if("serviceWorker" in navigator){const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.unregister()))}if(window.caches){const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)))}}catch(e){}location.replace(location.pathname+"?u="+Date.now())}
 $("up").onclick=upd;
 if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).catch(()=>{});document.addEventListener("visibilitychange",()=>{if(!document.hidden)navigator.serviceWorker.getRegistration().then(r=>r&&r.update()).catch(()=>{})})}
