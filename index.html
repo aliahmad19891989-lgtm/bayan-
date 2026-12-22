@@ -385,14 +385,19 @@ async function chpoll(force){if(!chReady||document.hidden)return;try{const m=(aw
 function chgrow(){const t=$("chi");t.style.height="auto";t.style.height=Math.min(t.scrollHeight,110)+"px"}
 async function chsend(){const t=$("chi").value.trim();if(!t)return;const ts=Date.now(),id=ts+"_"+Math.random().toString(36).slice(2,6),m={id,f:ROLE,t:t.slice(0,500),ts,p:1};CH.push(m);chKnown.add(id);$("chi").value="";chgrow();chrender(true);$("chi").focus();snd("pop");await chpost(m)}
 async function chpost(m){m.x=0;m.p=1;try{await cdb("PATCH","",{["chat/"+m.id]:{f:m.f,t:m.t,ts:m.ts},"meta/last":m.ts});m.p=0;CM.last=m.ts;chrender(true);notify("chat")}catch(e){m.p=0;m.x=1;chrender(true)}}
-const chkeep=b=>{["pointerdown","mousedown","touchstart"].forEach(ev=>b.addEventListener(ev,e=>e.preventDefault(),{passive:false}))};
+const chkeep=(b,fn)=>{let t=0,sx=0,sy=0,mv=false;const go=()=>{t=Date.now();fn();const i=$("chi");if(i)i.focus()};
+b.addEventListener("touchstart",e=>{const q=e.touches[0];sx=q.clientX;sy=q.clientY;mv=false},{passive:true});
+b.addEventListener("touchmove",e=>{const q=e.touches[0];if(Math.abs(q.clientX-sx)>8||Math.abs(q.clientY-sy)>8)mv=true},{passive:true});
+b.addEventListener("touchend",e=>{e.preventDefault();if(!mv&&Date.now()-t>350)go()},{passive:false});
+b.addEventListener("mousedown",e=>{e.preventDefault();if(Date.now()-t>350)go()});
+b.addEventListener("click",e=>{if(Date.now()-t>350)go()})};
 const chretry=m=>{chrender();chpost(m)};
 function chfit(){const v=window.visualViewport;$("ch").style.height=(v?v.height:innerHeight)+"px";$("ch").style.top=(v?v.offsetTop:0)+"px"}
 function chopen(){if(chOpen)return;chOpen=true;if(typeof pnui==="function")pnui();$("ch").hidden=false;document.body.style.overflow="hidden";chfit();chrender(true);chpoll(true);snd("flip")}
 function chclose(){chOpen=false;$("ch").hidden=true;document.body.style.overflow="";chbadge()}
 if(chReady){$("chb").hidden=false;
- ["💗","😘","🥰","😍","🌹","😂","🥺","😴","🔥","🤗","✨","🎀"].forEach(e=>{const b=document.createElement("button");b.textContent=e;chkeep(b);b.onclick=()=>{const t=$("chi"),a=t.selectionStart??t.value.length;t.value=t.value.slice(0,a)+e+t.value.slice(t.selectionEnd??a);t.focus();t.selectionStart=t.selectionEnd=a+e.length;chgrow()};$("chq").append(b)});
- chkeep($("chs"));$("chb").onclick=chopen;$("chx").onclick=chclose;$("chs").onclick=chsend;$("chi").oninput=chgrow;$("chi").onkeydown=e=>{if(e.key==="Enter"&&!e.shiftKey&&!/Mobi|Android|iPhone/i.test(navigator.userAgent)){e.preventDefault();chsend()}};
+ ["💗","😘","🥰","😍","🌹","😂","🥺","😴","🔥","🤗","✨","🎀"].forEach(e=>{const b=document.createElement("button");b.textContent=e;chkeep(b,()=>{const t=$("chi"),a=t.selectionStart??t.value.length;t.value=t.value.slice(0,a)+e+t.value.slice(t.selectionEnd??a);t.focus();t.selectionStart=t.selectionEnd=a+e.length;chgrow()});$("chq").append(b)});
+ chkeep($("chs"),chsend);$("chb").onclick=chopen;$("chx").onclick=chclose;$("chi").oninput=chgrow;$("chi").onkeydown=e=>{if(e.key==="Enter"&&!e.shiftKey&&!/Mobi|Android|iPhone/i.test(navigator.userAgent)){e.preventDefault();chsend()}};
  $("chd").onclick=async()=>{const b=$("chd");if(!chArm){chArm=true;b.textContent="متأكد؟";setTimeout(()=>{chArm=false;b.textContent="🗑️"},3000);return}chArm=false;b.textContent="🗑️";try{await cdb("DELETE","chat");await cdb("PATCH","",{"meta/last":Date.now()});CH=[];chKnown.clear();chrender()}catch(e){}};
  if(window.visualViewport){visualViewport.addEventListener("resize",()=>{if(chOpen){chfit();const L=$("chl");L.scrollTop=L.scrollHeight}});visualViewport.addEventListener("scroll",()=>{if(chOpen)chfit()})}
  document.addEventListener("visibilitychange",()=>{if(!document.hidden)chpoll(false)});
@@ -420,7 +425,7 @@ SD.forEach(x=>$("t"+x).onclick=()=>flip(x));
 const LM=["لسا بدري 🤫","السر مقفول لحد وقتو 💗","صبرك شوي يا بيان 🎁"];let li=0;
 ["lm","ld"].forEach(id=>{$(id).onclick=function(){snd("no");this.classList.remove("sk");void this.offsetWidth;this.classList.add("sk");$("cm").textContent=LM[li++%LM.length]}});
 lock();
-const VER=36;$("ver").textContent="نسخة "+VER;
+const VER=37;$("ver").textContent="نسخة "+VER;
 async function upd(){$("up").textContent="⏳";try{if("serviceWorker" in navigator){const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.unregister()))}if(window.caches){const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)))}}catch(e){}location.replace(location.pathname+"?u="+Date.now())}
 $("up").onclick=upd;
 if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).catch(()=>{});document.addEventListener("visibilitychange",()=>{if(!document.hidden)navigator.serviceWorker.getRegistration().then(r=>r&&r.update()).catch(()=>{})})}
