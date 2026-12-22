@@ -131,6 +131,7 @@ body{min-height:100vh;background-repeat:no-repeat;background-attachment:fixed}
 .cd{align-self:center;font-size:13px;color:var(--soft);background:var(--blush);border-radius:999px;padding:0 14px;margin:8px 0 2px}.ce{margin:auto;text-align:center;color:var(--soft)}
 .che{padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--blush);background:var(--card)}.chq{display:flex;gap:2px;overflow-x:auto;padding-bottom:6px}.chq button{flex:0 0 auto;background:none;border:0;font-size:25px;cursor:pointer;padding:0 7px}
 .chr{display:flex;gap:8px;align-items:flex-end}.chr textarea{flex:1;border-radius:22px;border:2px solid var(--rose);background:var(--bg);color:var(--ink);font:20px/1.5 Amiri,serif;padding:8px 14px;resize:none;max-height:110px;min-height:44px}
+#chpn{padding:8px 14px;background:var(--blush);color:var(--ink);font-size:16px;line-height:1.5;text-align:center;cursor:pointer}#chpn:not([onclick]){cursor:default}
 </style></head><body>
 <div id="gate"><h1>بيان 🌸</h1><p id="gq"></p>
 <input id="pw" inputmode="numeric" placeholder="يوم/شهر/سنة" autocomplete="off"><p id="err"></p><button class="btn" id="go">افتحي</button></div>
@@ -183,7 +184,7 @@ body{min-height:100vh;background-repeat:no-repeat;background-attachment:fixed}
 <div id="qz"><div class="c" id="qc"></div></div>
 <button id="up" aria-label="تحديث">🔄</button>
 <button id="chb" aria-label="دردشة" hidden>💬<i id="chn" hidden></i></button>
-<div id="ch" hidden><div class="chh"><button id="chx" aria-label="إغلاق">✕</button><b>💬 دردشتنا</b><button id="chd" aria-label="مسح" hidden>🗑️</button></div><div id="chl"></div><div class="che"><div class="chq" id="chq"></div><div class="chr"><textarea id="chi" rows="1" maxlength="500"></textarea><button id="chs" class="btn" style="font-size:19px;padding:6px 18px">إرسال</button></div></div></div>
+<div id="ch" hidden><div class="chh"><button id="chx" aria-label="إغلاق">✕</button><b>💬 دردشتنا</b><button id="chd" aria-label="مسح" hidden>🗑️</button></div><div id="chpn" hidden></div><div id="chl"></div><div class="che"><div class="chq" id="chq"></div><div class="chr"><textarea id="chi" rows="1" maxlength="500"></textarea><button id="chs" class="btn" style="font-size:19px;padding:6px 18px">إرسال</button></div></div></div>
 <button id="sf" aria-label="الأصوات">🔊</button>
 <button id="mus" aria-label="تشغيل الأغنية">🎵 أحلى رسمة</button>
 <audio id="au" loop src="audio.mp3"></audio>
@@ -344,7 +345,7 @@ let wbSeenT=null;new IntersectionObserver(en=>{clearTimeout(wbSeenT);if(en[0].is
 function wbedit(who){wbEd=who;$("wbi").value=(WS[who]&&WS[who].t)||"";$("wbm").textContent="";$("wbe").hidden=false;$("wbi").focus();$("wbe").scrollIntoView({block:"center",behavior:"smooth"})}
 $("wb1").onclick=()=>{snd("flip");if(ROLE==="him")wbedit("him")};$("wb2").onclick=()=>{snd("flip");if(ROLE==="her")wbedit("her")};
 $("wbc").onclick=()=>{$("wbe").hidden=true;wbEd=null};
-$("wbs").onclick=async()=>{const t=$("wbi").value.trim();if(!wbEd)return;const v={t,ts:Date.now()};$("wbs").disabled=true;try{await dbPut(wbEd,v);WS[wbEd]=t?v:null;if(!t)WS[wbEd]=null;wbr();snd("ok");$("wbm").textContent="انحفظت 💗";setTimeout(()=>{$("wbe").hidden=true;wbEd=null;$("wbm").textContent=""},900)}catch(e){$("wbm").textContent="ما انحفظت، تأكدي من النت وجرّبي كمان مرة"}$("wbs").disabled=false};
+$("wbs").onclick=async()=>{const t=$("wbi").value.trim();if(!wbEd)return;const v={t,ts:Date.now()};$("wbs").disabled=true;try{await dbPut(wbEd,v);WS[wbEd]=t?v:null;if(!t)WS[wbEd]=null;wbr();snd("ok");if(typeof notify==="function")notify("word");$("wbm").textContent="انحفظت 💗";setTimeout(()=>{$("wbe").hidden=true;wbEd=null;$("wbm").textContent=""},900)}catch(e){$("wbm").textContent="ما انحفظت، تأكدي من النت وجرّبي كمان مرة"}$("wbs").disabled=false};
 /* switching to his side needs his secret number: 7 quick taps on the big name, or open the link with #me */
 let wtap=0,wtt=null;function wpin(){$("wbpi").value="";$("wbpe").textContent="";$("wbpb").style.display=ROLE==="him"?"inline":"none";$("wbpt").textContent=ROLE==="him"?"أنت هلق بوضع حبيب بيان":"اكتب الرقم السري";$("wbp").classList.add("on");setTimeout(()=>$("wbpi").focus(),50)}
 document.querySelector("#sA .hero h1").addEventListener("click",()=>{clearTimeout(wtt);wtap++;wtt=setTimeout(()=>wtap=0,4000);if(wtap>=7){wtap=0;wpin()}});
@@ -382,19 +383,36 @@ async function chfetch(){const d=(await cdb("GET","chat"))||{},arr=Object.keys(d
 async function chpoll(force){if(!chReady||document.hidden)return;try{const m=(await cdb("GET","meta"))||{},pv=CM;CM={last:m.last||0,sh:m.sh||0,sr:m.sr||0};
  if(force||CM.last!==pv.last||!chInit)await chfetch();else if(CM.sh!==pv.sh||CM.sr!==pv.sr)chrender();else chbadge()}catch(e){}}
 function chgrow(){const t=$("chi");t.style.height="auto";t.style.height=Math.min(t.scrollHeight,110)+"px"}
-async function chsend(){const t=$("chi").value.trim();if(!t)return;const ts=Date.now(),id=ts+"_"+Math.random().toString(36).slice(2,6),m={id,f:ROLE,t:t.slice(0,500),ts,p:1};CH.push(m);chKnown.add(id);$("chi").value="";chgrow();chrender(true);snd("pop");await chpost(m)}
-async function chpost(m){m.x=0;m.p=1;try{await cdb("PATCH","",{["chat/"+m.id]:{f:m.f,t:m.t,ts:m.ts},"meta/last":m.ts});m.p=0;CM.last=m.ts;chrender(true)}catch(e){m.p=0;m.x=1;chrender(true)}}
+async function chsend(){const t=$("chi").value.trim();if(!t)return;const ts=Date.now(),id=ts+"_"+Math.random().toString(36).slice(2,6),m={id,f:ROLE,t:t.slice(0,500),ts,p:1};CH.push(m);chKnown.add(id);$("chi").value="";chgrow();chrender(true);$("chi").focus();snd("pop");await chpost(m)}
+async function chpost(m){m.x=0;m.p=1;try{await cdb("PATCH","",{["chat/"+m.id]:{f:m.f,t:m.t,ts:m.ts},"meta/last":m.ts});m.p=0;CM.last=m.ts;chrender(true);notify("chat")}catch(e){m.p=0;m.x=1;chrender(true)}}
+const chkeep=b=>{["pointerdown","mousedown","touchstart"].forEach(ev=>b.addEventListener(ev,e=>e.preventDefault(),{passive:false}))};
 const chretry=m=>{chrender();chpost(m)};
 function chfit(){const v=window.visualViewport;$("ch").style.height=(v?v.height:innerHeight)+"px";$("ch").style.top=(v?v.offsetTop:0)+"px"}
-function chopen(){if(chOpen)return;chOpen=true;$("ch").hidden=false;document.body.style.overflow="hidden";chfit();chrender(true);chpoll(true);snd("flip")}
+function chopen(){if(chOpen)return;chOpen=true;if(typeof pnui==="function")pnui();$("ch").hidden=false;document.body.style.overflow="hidden";chfit();chrender(true);chpoll(true);snd("flip")}
 function chclose(){chOpen=false;$("ch").hidden=true;document.body.style.overflow="";chbadge()}
 if(chReady){$("chb").hidden=false;
- ["💗","😘","🥰","😍","🌹","😂","🥺","😴","🔥","🤗","✨","🎀"].forEach(e=>{const b=document.createElement("button");b.textContent=e;b.onclick=()=>{const t=$("chi"),a=t.selectionStart??t.value.length;t.value=t.value.slice(0,a)+e+t.value.slice(t.selectionEnd??a);t.focus();t.selectionStart=t.selectionEnd=a+e.length;chgrow()};$("chq").append(b)});
- $("chb").onclick=chopen;$("chx").onclick=chclose;$("chs").onclick=chsend;$("chi").oninput=chgrow;$("chi").onkeydown=e=>{if(e.key==="Enter"&&!e.shiftKey&&!/Mobi|Android|iPhone/i.test(navigator.userAgent)){e.preventDefault();chsend()}};
+ ["💗","😘","🥰","😍","🌹","😂","🥺","😴","🔥","🤗","✨","🎀"].forEach(e=>{const b=document.createElement("button");b.textContent=e;chkeep(b);b.onclick=()=>{const t=$("chi"),a=t.selectionStart??t.value.length;t.value=t.value.slice(0,a)+e+t.value.slice(t.selectionEnd??a);t.focus();t.selectionStart=t.selectionEnd=a+e.length;chgrow()};$("chq").append(b)});
+ chkeep($("chs"));$("chb").onclick=chopen;$("chx").onclick=chclose;$("chs").onclick=chsend;$("chi").oninput=chgrow;$("chi").onkeydown=e=>{if(e.key==="Enter"&&!e.shiftKey&&!/Mobi|Android|iPhone/i.test(navigator.userAgent)){e.preventDefault();chsend()}};
  $("chd").onclick=async()=>{const b=$("chd");if(!chArm){chArm=true;b.textContent="متأكد؟";setTimeout(()=>{chArm=false;b.textContent="🗑️"},3000);return}chArm=false;b.textContent="🗑️";try{await cdb("DELETE","chat");await cdb("PATCH","",{"meta/last":Date.now()});CH=[];chKnown.clear();chrender()}catch(e){}};
  if(window.visualViewport){visualViewport.addEventListener("resize",()=>{if(chOpen){chfit();const L=$("chl");L.scrollTop=L.scrollHeight}});visualViewport.addEventListener("scroll",()=>{if(chOpen)chfit()})}
  document.addEventListener("visibilitychange",()=>{if(!document.hidden)chpoll(false)});
  (function lp(){chpoll(false);setTimeout(lp,chOpen?2000:6000)})()}
+/* push notifications: needs the free Cloudflare worker (PUSHU). Empty push -> sw.js shows a generic message */
+const PUSHU="https://bayan-notify.ali-ahmad-1989-1989.workers.dev/",VAPID="BIHl_jmOiwpkqfnfT9JN5YLMNKlbLzMQVRpe7mYf8y0N5bz4BUF5qAQXOyiWIZOyzYzwgv-WGCM61yCZPYcFBaA";
+const pushOK=()=>!!PUSHU&&!DEMO&&"serviceWorker" in navigator&&"PushManager" in window&&"Notification" in window;
+const isIOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1),isStandalone=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+const u8=s=>{s=s.replace(/-/g,"+").replace(/_/g,"/");return Uint8Array.from(atob(s+"=".repeat((4-s.length%4)%4)),c=>c.charCodeAt(0))};
+const gnd=(m,f)=>ROLE==="him"?m:f;
+async function pushSub(){const reg=await navigator.serviceWorker.ready;let sub=await reg.pushManager.getSubscription();if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:u8(VAPID)});await cdb("PUT","push/"+ROLE,sub.toJSON());sv("pushd",Date.now())}
+function pnui(){const b=$("chpn");if(!pushOK()){b.hidden=true;return}b.hidden=false;b.onclick=null;b.removeAttribute("onclick");
+ if(isIOS&&!isStandalone){b.textContent=gnd("لتوصلك إشعارات: ثبّت","لتوصلك إشعارات: ثبّتي")+" التطبيق على الشاشة الرئيسية (من Safari) أول شي 💗";return}
+ const pm=Notification.permission;
+ if(pm==="denied"){b.textContent="الإشعارات محظورة من إعدادات الموبايل 🔕";return}
+ if(pm==="granted"){b.textContent="🔔 الإشعارات شغّالة ✓";if(Date.now()-ld("pushd")>864e5)pushSub().catch(()=>{});return}
+ b.textContent=gnd("🔔 اكبس هون لتفعّل إشعارات الرسائل","🔔 اكبسي هون لتفعّلي إشعارات الرسائل");
+ b.onclick=async()=>{try{const r=await Notification.requestPermission();if(r==="granted"){await pushSub();snd("ok")}}catch(e){b.textContent="ما زبطت، جرّب كمان مرة"}pnui()}}
+let lastN=0;const notify=k=>{if(!PUSHU||Date.now()-lastN<12000)return;lastN=Date.now();fetch(PUSHU,{method:"POST",headers:{"x-key":WBK},body:JSON.stringify({to:cho(),k})}).catch(()=>{})};
+pnui();
 let side="A",fl=false;const SD=["A","B","C"];
 function tabs(t){SD.forEach(x=>$("t"+x).classList.toggle("on",x===t))}
 function flip(t){if(fl||t===side)return;fl=true;snd("flip");if(t!=="B")STOP.forEach(f=>f());const o=$("s"+side),n=$("s"+t);o.classList.add("fo");setTimeout(()=>{o.hidden=true;o.classList.remove("fo");n.hidden=false;n.classList.add("fi");scrollTo(0,0);side=t;tabs(t);setTimeout(()=>{n.classList.remove("fi");fl=false},340)},320)}
@@ -402,7 +420,7 @@ SD.forEach(x=>$("t"+x).onclick=()=>flip(x));
 const LM=["لسا بدري 🤫","السر مقفول لحد وقتو 💗","صبرك شوي يا بيان 🎁"];let li=0;
 ["lm","ld"].forEach(id=>{$(id).onclick=function(){snd("no");this.classList.remove("sk");void this.offsetWidth;this.classList.add("sk");$("cm").textContent=LM[li++%LM.length]}});
 lock();
-const VER=34;$("ver").textContent="نسخة "+VER;
+const VER=36;$("ver").textContent="نسخة "+VER;
 async function upd(){$("up").textContent="⏳";try{if("serviceWorker" in navigator){const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.unregister()))}if(window.caches){const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)))}}catch(e){}location.replace(location.pathname+"?u="+Date.now())}
 $("up").onclick=upd;
 if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).catch(()=>{});document.addEventListener("visibilitychange",()=>{if(!document.hidden)navigator.serviceWorker.getRegistration().then(r=>r&&r.update()).catch(()=>{})})}
