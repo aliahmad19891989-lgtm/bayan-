@@ -413,10 +413,21 @@ function pnui(){const b=$("chpn");if(!pushOK()){b.hidden=true;return}b.hidden=fa
  if(isIOS&&!isStandalone){b.textContent=gnd("لتوصلك إشعارات: ثبّت","لتوصلك إشعارات: ثبّتي")+" التطبيق على الشاشة الرئيسية (من Safari) أول شي 💗";return}
  const pm=Notification.permission;
  if(pm==="denied"){b.textContent="الإشعارات محظورة من إعدادات الموبايل 🔕";return}
- if(pm==="granted"){b.textContent="🔔 الإشعارات شغّالة ✓";if(Date.now()-ld("pushd")>864e5)pushSub().catch(()=>{});return}
+ if(pm==="granted"){b.textContent="🔔 الإشعارات شغّالة ✓ (اكبس لتجرّب)";b.onclick=pntest;if(Date.now()-ld("pushd")>864e5)pushSub().catch(e=>pnflash("⚠ ما انحفظ الاشتراك: "+(e&&e.name||"خطأ")));return}
  b.textContent=gnd("🔔 اكبس هون لتفعّل إشعارات الرسائل","🔔 اكبسي هون لتفعّلي إشعارات الرسائل");
- b.onclick=async()=>{try{const r=await Notification.requestPermission();if(r==="granted"){await pushSub();snd("ok")}}catch(e){b.textContent="ما زبطت، جرّب كمان مرة"}pnui()}}
-let lastN=0;const notify=k=>{if(!PUSHU||Date.now()-lastN<12000)return;lastN=Date.now();fetch(PUSHU,{method:"POST",headers:{"x-key":WBK},body:JSON.stringify({to:cho(),k})}).catch(()=>{})};
+ b.onclick=async()=>{let er="";try{const r=await Notification.requestPermission();if(r==="granted"){await pushSub();snd("ok")}}catch(e){er=(e&&e.name)||"خطأ"}pnui();if(er)pnflash("⚠ ما زبطت ("+er+")، جرّب كمان مرة أو من متصفح تاني")}}
+let lastN=0,pft=null;
+async function notifyTo(to,force){if(!PUSHU)return null;if(!force&&Date.now()-lastN<12000)return null;lastN=Date.now();try{const r=await fetch(PUSHU,{method:"POST",headers:{"x-key":WBK},body:JSON.stringify({to,k:"chat"})});let j=null;try{j=await r.json()}catch(e){}return{http:r.status,push:j&&j.status}}catch(e){return{http:0}}}
+function pnmsg(o,self){const t=self?"موبايلك":gnd("بيان","حبيبك");
+ if(o.http===0)return"⚠ ما قدرت أوصل لخدمة الإشعارات (تأكد من النت وعنوان الـ Worker)";
+ if(o.http===401)return"⚠ الـ Worker رفض المفتاح (401): الكود اللي بالـ Worker مش نفس كود التطبيق";
+ if(o.http===404)return self?"🔕 ما في اشتراك محفوظ لموبايلك، فعّل الإشعارات من جديد":"🔕 "+t+" لسا ما فعّل الإشعارات";
+ if(o.http===200&&o.push)return self?"✓ انبعت الإشعار لموبايلك (رمز "+o.push+")، اطلع من التطبيق وانتظر ثواني":"🔔 انبعت إشعار "+gnd("لبيان","لحبيبك")+" ✓";
+ if(o.http===200)return"⚠ الـ Worker ما ردّ مثل المتوقع: غالباً ما لصقت الكود وعملت Deploy";
+ return"⚠ خدمة الإشعارات رفضت (الرمز "+(o.push||o.http)+")"}
+function pnflash(m){if(!pushOK())return;const b=$("chpn");clearTimeout(pft);b.hidden=false;b.textContent=m;pft=setTimeout(pnui,7000)}
+const notify=async k=>{const o=await notifyTo(cho(),false);if(o)pnflash(pnmsg(o,false))};
+function pntest(){const b=$("chpn");b.onclick=null;let n=8;clearTimeout(pft);const iv=setInterval(async()=>{if(n<0)return;b.textContent=gnd("سكّر التطبيق هلق (ارجع للشاشة الرئيسية)... الإشعار بعد ","سكّري التطبيق هلق (ارجعي للشاشة الرئيسية)... الإشعار بعد ")+n+" ث";if(--n<0){clearInterval(iv);const o=await notifyTo(ROLE,true);pnflash(pnmsg(o,true))}},1000)}
 pnui();
 let side="A",fl=false;const SD=["A","B","C"];
 function tabs(t){SD.forEach(x=>$("t"+x).classList.toggle("on",x===t))}
@@ -425,7 +436,7 @@ SD.forEach(x=>$("t"+x).onclick=()=>flip(x));
 const LM=["لسا بدري 🤫","السر مقفول لحد وقتو 💗","صبرك شوي يا بيان 🎁"];let li=0;
 ["lm","ld"].forEach(id=>{$(id).onclick=function(){snd("no");this.classList.remove("sk");void this.offsetWidth;this.classList.add("sk");$("cm").textContent=LM[li++%LM.length]}});
 lock();
-const VER=37;$("ver").textContent="نسخة "+VER;
+const VER=38;$("ver").textContent="نسخة "+VER;
 async function upd(){$("up").textContent="⏳";try{if("serviceWorker" in navigator){const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.unregister()))}if(window.caches){const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)))}}catch(e){}location.replace(location.pathname+"?u="+Date.now())}
 $("up").onclick=upd;
 if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).catch(()=>{});document.addEventListener("visibilitychange",()=>{if(!document.hidden)navigator.serviceWorker.getRegistration().then(r=>r&&r.update()).catch(()=>{})})}
