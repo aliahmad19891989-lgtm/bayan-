@@ -170,11 +170,11 @@ body{min-height:100vh;background-repeat:no-repeat;background-attachment:fixed}
 <h2>كلماتي إلك 🎙️</h2><p style="text-align:center;margin:0 0 12px;color:var(--soft)">اكبسي على أي كلمة وبتسمعيني بقولها</p><div id="wd"></div><p id="wdm" class="gm"></p><audio id="wa" preload="none"></audio>
 <h2>غزل إلك 💌</h2><div id="po"></div>
 <h2>قصائد إلك 📖</h2><div id="dv"></div><div style="text-align:center;margin-top:12px"><button class="btn" id="dn">قصيدة تانية 💗</button></div>
-<div class="gz" data-h="12"><h2>همسات حب 💘</h2><div class="gc sx" id="sh" role="button" tabindex="0"><div class="sxt" id="sht"></div><div class="sxh">اكبسي لجملة تانية 💗</div></div>
+<div class="gz" data-h="0.3333333333333333"><h2>همسات حب 💘</h2><div class="gc sx" id="sh" role="button" tabindex="0"><div class="sxt" id="sht"></div><div class="sxh">اكبسي لجملة تانية 💗</div></div>
 </div>
-<div class="gz" data-h="36"><h2>رسائل من القلب 💌</h2><div class="gc sx" id="sl" role="button" tabindex="0"><div class="sxt lg" id="slt"></div><div class="sxh">اكبسي لرسالة تانية 💗</div></div>
+<div class="gz" data-h="24.333333333333332"><h2>رسائل من القلب 💌</h2><div class="gc sx" id="sl" role="button" tabindex="0"><div class="sxt lg" id="slt"></div><div class="sxh">اكبسي لرسالة تانية 💗</div></div>
 </div>
-<div class="gz" data-h="60"><h2>اسمكِ… حرفاً حرفاً 🌹</h2><p class="hn">اكبسي على حرف من اسمكِ، وشوفي شو كتبتلك فيه</p>
+<div class="gz" data-h="48.333333333333336"><h2>اسمكِ… حرفاً حرفاً 🌹</h2><p class="hn">اكبسي على حرف من اسمكِ، وشوفي شو كتبتلك فيه</p>
 <div id="nmg"><button class="nlt" data-l="ب"><i>ب</i><small>حرف الباء</small></button><button class="nlt" data-l="ي"><i>ي</i><small>حرف الياء</small></button><button class="nlt" data-l="ا"><i>ا</i><small>حرف الألف</small></button><button class="nlt" data-l="ن"><i>ن</i><small>حرف النون</small></button></div>
 <div class="gc" id="nmp"><div id="nmw">ب</div><div class="nph" id="nmh">اكبسي على أي حرف فوق ✨</div><div id="nml"></div></div>
 <div class="nmc" id="nmb" role="button" tabindex="0"><div><small class="nmk">✦ ✦ ✦</small><div class="nmn">بيان</div><div class="nms" id="nmt"></div><div class="sxh"><span id="nmx"></span> · اكبسي لجملة تانية 💗</div></div></div></div>
@@ -353,7 +353,7 @@ function acr(){at.forEach(clearTimeout);at=[];const nm=AN[ani],d=Math.floor(Date
 $("acb").onclick=()=>{ani=(ani+1)%AN.length;acr()};
 new IntersectionObserver((en,ob)=>{if(en[0].isIntersecting){acr();ob.disconnect()}}).observe($("acl"));
 /* timed unlocks for the four ghazal sections: 6h, 1 day, 2 days, 3 days after her first open */
-const GZH=[6,24,48,72];let gz0=ld("gz2");if(!gz0){gz0=Date.now();sv("gz2",gz0)}
+const GZH=[6,24,48,72];const gz0=Date.parse("2026-12-25T13:50:00+03:00");
 const GZ=[...document.querySelectorAll(".gz")];
 GZ.forEach((g,i)=>{const c=document.createElement("div");c.className="lkc";c.innerHTML='<div class="lki">🔒</div><div class="lkt">في مفاجأة إلك بتنفتح بعد</div><div class="lkd"></div>';g.before(c);g.hidden=true;g._c=c;g._t=g.dataset.h?gz0+g.dataset.h*36e5:0});
 function gztick(){const now=Date.now(),all=location.hash==="#unlock";GZ.forEach(g=>{if(!g._c)return;const r=g._t-now;if(all||r<=0){const live=!all&&r>-4000&&!g._seen;g.hidden=false;g._c.remove();g._c=null;if(live){g.classList.add("gzin");snd("big");for(let k=0;k<14;k++)setTimeout(heart,k*90)}}else{const s=Math.ceil(r/1e3),d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),z=n=>String(n).padStart(2,"0");g._c.querySelector(".lkd").innerHTML=(d?d+" يوم · ":"")+'<span>'+z(h)+":"+z(m)+":"+z(s%60)+"</span>"}})}
