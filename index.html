@@ -170,6 +170,37 @@ body{min-height:100vh;background-repeat:no-repeat;background-attachment:fixed}
 <h2>كلماتي إلك 🎙️</h2><p style="text-align:center;margin:0 0 12px;color:var(--soft)">اكبسي على أي كلمة وبتسمعيني بقولها</p><div id="wd"></div><p id="wdm" class="gm"></p><audio id="wa" preload="none"></audio>
 <h2>غزل إلك 💌</h2><div id="po"></div>
 <h2>قصائد إلك 📖</h2><div id="dv"></div><div style="text-align:center;margin-top:12px"><button class="btn" id="dn">قصيدة تانية 💗</button></div>
+<div id="rz" class="gz" data-h="144.33333333333334"><h2>وردتنا 🌹</h2><div id="rzbox"><svg id="rzsvg" viewBox="0 0 240 282" role="img" aria-label="وردتنا"></svg><p id="rzday"></p><p id="rzmsg"></p></div></div>
+<style>#rz{text-align:center}#rzbox{padding:14px 14px 20px;border-radius:140px 140px 26px 26px;background:radial-gradient(circle at 50% 35%,#2a1438,#0a0718 75%);border:1px solid #d9b46a;box-shadow:inset 0 0 0 5px #0a0718,inset 0 0 0 6px rgba(217,180,106,.5),0 14px 34px rgba(0,0,0,.35)}#rzsvg{width:280px;max-width:100%}#rzday{font:700 24px "Aref Ruqaa",Amiri,serif;color:#f3d48f}#rzmsg{font:20px/1.9 Amiri,serif;color:#fbeff2}</style>
+<script>(()=>{const K="rz_rose3",t=new Date().toDateString();let v={d:"",n:0};try{v=JSON.parse(localStorage.getItem(K))||v}catch(e){}
+if(Date.now()>=Date.parse("2026-12-25T13:50:00+03:00")+144.33333333333334*36e5&&v.d!==t){v={d:t,n:v.n+1};try{localStorage.setItem(K,JSON.stringify(v))}catch(e){}}
+const n=Math.max(v.n,1),k=Math.max(0,Math.min(n,5)-1),top=[228,200,150,112,84][k];
+const G=(id,a,b,c)=>`<linearGradient id="rz${id}" x1="0" y1="0" x2="${c?1:0}" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
+let g='<defs>'+G("p","#ff5c7f","#6d0322")+G("q","#c9163f","#3d0012")+G("l","#4f9a6d","#0f3a28",1)+G("s","#3f8a5c","#143d2a",1)+G("o","#fff0c2","#9a6b1f",1)+'<radialGradient id="rzh"><stop offset="0" stop-color="#ff6f91" stop-opacity=".55"/><stop offset="1" stop-color="#ff6f91" stop-opacity="0"/></radialGradient></defs>';
+const gold="url(#rzo)",hy=k<1?150:top;
+if(k>2)g+=`<circle cx="120" cy="${top}" r="${k*22}" fill="url(#rzh)"/>`;
+for(let i=0;i<22;i++)g+=`<circle cx="${(i*67)%224+8}" cy="${(i*41)%230+14}" r="${i%5?.8:1.6}" fill="#ffe6a8" opacity="${.25+(i%4)*.18}"><animate attributeName="opacity" values=".1;.9;.1" dur="${2+i%4}s" repeatCount="indefinite"/></circle>`;
+const leaf=(y,a,z)=>`<g transform="translate(120 ${y}) scale(${a*z} ${z}) rotate(-24)"><path d="M0 0C12-22 42-22 58-4C40 16 14 18 0 0Z" fill="url(#rzl)" stroke="#8fd0a5" stroke-opacity=".35"/><path d="M2 0Q28-3 54-4M16-1l10-10M28-2l10-9M18 0l10 9M32-2l9 8" fill="none" stroke="#bfe8c8" stroke-opacity=".4" stroke-width=".8"/></g>`;
+const pot=`<path d="M84 236h72l-11 40H95z" fill="${gold}"/><ellipse cx="120" cy="232" rx="43" ry="11" fill="${gold}"/><ellipse cx="120" cy="231" rx="37" ry="7.5" fill="#4a2c1d"/><ellipse cx="120" cy="230" rx="26" ry="4.5" fill="#6b4129"/>`+[[96,231],[108,228],[136,233],[146,230],[115,234]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.7" fill="#a4724c"/>`).join("")+`<path d="M90 252h60" stroke="#7a5214" stroke-width="1.2"/><ellipse cx="120" cy="277" rx="46" ry="4" fill="${gold}" opacity=".5"/>`;
+g+=pot;
+if(!k)g+='<ellipse cx="120" cy="227" rx="8" ry="5.5" fill="#d9a566" stroke="#8a5a2b" transform="rotate(-20 120 227)"/><path d="M115 228q5-2 10-5" fill="none" stroke="#8a5a2b"/><ellipse cx="120" cy="231" rx="11" ry="2.5" fill="#4a2c1d"/>';
+else g+=`<path d="M120 231C112 ${(231+top)/2+12} 130 ${(231+top)/2-8} 120 ${top+(k>2?8:0)}" fill="none" stroke="url(#rzs)" stroke-width="${k>1?5:4}" stroke-linecap="round"/>`;
+if(k===1)g+=leaf(top+2,1,.45)+leaf(top+2,-1,.45);
+if(k>1)g+=leaf(188,1,.9)+leaf(208,-1,.8);
+if(k===2)g+=leaf(top+4,1,.45)+leaf(top+4,-1,.45);
+if(k>2)g+=leaf(160,-1,.6);
+const P="M0 6C-22 2-36-18-28-36C-20-50-8-44 0-48C8-44 20-50 28-36C36-18 22 2 0 6Z";
+const petal=(r,sc,f)=>`<path d="${P}" transform="rotate(${r}) scale(${sc})" fill="url(#rz${f})" stroke="#ff9db2" stroke-opacity=".5" stroke-width="${.7/sc}"/>`;
+if(k>2){const sep=`<path d="M120 ${top+16}q-22-2-24-26q12 14 24 12q12 2 24-12q-2 24-24 26z" fill="url(#rzs)"/>`;
+if(k===3){const z=1.15;g+=`<g transform="translate(120 ${top+6}) scale(${z})"><path d="M0 8C-24 0-22-30 0-46C22-30 24 0 0 8Z" fill="url(#rzp)"/><path d="M0 8C-20-2-14-30 6-40C-2-24 6-8 18-12C16 0 10 6 0 8Z" fill="url(#rzq)" stroke="#ff9db2" stroke-opacity=".5"/></g>`+sep}
+else{const z=1.22,c=top-8;g+=sep+`<g transform="translate(120 ${c}) scale(${z} ${z*.9})">`;
+[[6,1,0,"p"],[5,.82,36,"q"],[5,.66,5,"p"],[4,.5,50,"q"],[3,.37,15,"p"],[3,.25,75,"q"]].forEach(([m,sc,o,f])=>{for(let i=0;i<m;i++)g+=petal(o+i*360/m,sc,f)});
+g+='<path d="M-7 1C-8-9 8-10 7 0C6 8-4 7-3 0C-2-4 3-4 3 0" fill="none" stroke="#ffb3c4" stroke-width="1.4" stroke-linecap="round"/></g>'}}
+document.getElementById("rzsvg").innerHTML=g;
+const M=["زرعنا البذرة، ارجعي بكرا لتشوفيها","طلعت أول ورقة، متل أول كلمة بيناتنا","عم تكبر، لأنك عم تسقيها بطلتك","صار فيها برعم، مخبي شي حلو","فتحت وردتنا، وأحلى وردة هي إنتِ"],
+D=["كل يوم بتجي فيه بتزيدها جمال","الورد بيذبل، وحبك لأ","هاد يوم جديد وأنا لسا بختارك"];
+document.getElementById("rzday").textContent="اليوم "+n+" لوردتنا";
+document.getElementById("rzmsg").textContent=n>5?D[n%D.length]:M[k]})();</script>
 <div id="sky" class="gz" data-h="96.33333333333333"><h2>سما بيان ✨</h2><div id="starb"><span>بيان</span></div><p id="start" aria-live="polite">اكبسي على نجمة، كل وحدة مخبية شي بحبو فيكي</p></div>
 <div id="tg" class="gz" data-h="120.33333333333333"><h2>لو كنا هلق سوا 🫶</h2><div id="tgb"></div><p id="tgt" aria-live="polite">اختاري وين بدك نكون</p></div>
 <style>#sky,#tg{text-align:center}#starb{position:relative;height:320px;border-radius:24px;background:radial-gradient(circle at 50% 40%,#2b2a66,#0b0d2a);border:1px solid var(--gold)}#starb span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:700 70px "Aref Ruqaa",Amiri,serif;color:#fff;opacity:.14}
